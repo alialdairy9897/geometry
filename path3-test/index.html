@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار ختم مستكشف الأهرام</title>
+<meta name="claude:search" content="تقييم المسار الثالث لدرس مقارنة الأشكال الهندسية للصف الثاني: خمسة أسئلة بصوت المساعد الآلي نِكس بعد نشاط الهروب من هرم نِكس. يعدّ التلميذ رؤوس هرم ثلاثي الأبعاد ثم أحرفه، ويلمس رأس المخروط ووجهه الدائري، ويصنّف أشياء يومية في جدول خاصيتين، ويصف أهرامات الجيزة، ويكتشف خطأ نِكس في عدد أوجه الهرم. تلميح بعد الخطأ الأول، وشرح بعد الثاني، ثم نتيجة من 5 وختم مستكشف الأهرام عند الإتقان.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F6F4FA;--card:#FFFFFF;--ink:#1F2340;--soft:#5E6275;--line:#E3DDEE;--pu:#7B1FA2;--pudk:#4A148C;--pubg:#F3E5F5;--sand:#F9A825;--sandbg:#FFF8E1;--bl:#1565C0;--blbg:#E3F2FD;--ok:#2E7D32;--okbg:#E8F5E9;--no:#C62828;--nobg:#FFEBEE;--hint:#FFF4E0;--hintink:#8A4B00;--gold:#FFB300;--opt:#FAF8FD}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Tajawal,"Segoe UI",Tahoma,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"IBM Plex Sans Arabic",Tajawal,Tahoma,Arial,sans-serif;line-height:1.15;margin:0}
+button{font:inherit;font-weight:800;cursor:pointer;border:0;border-radius:16px;min-height:48px;padding:10px 22px;color:inherit;background:none}
+button:focus-visible,a:focus-visible,.gate:focus-visible{outline:3px solid var(--bl);outline-offset:2px}
+button:disabled{cursor:default}
+a{color:inherit}
+[hidden]{display:none!important}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(16px,4vw);background:var(--pu);color:#fff}
+.bar b{font-size:15px;font-weight:700}
+.mute{white-space:nowrap;flex:none;background:rgba(255,255,255,.18);color:#fff;min-height:40px;padding:6px 14px;font-size:15px;display:inline-flex;gap:8px;align-items:center}
+.mute svg,.listen svg,.say svg{width:21px;height:21px;flex:none}
+.pri{background:var(--pu);color:#fff;font-size:19px;box-shadow:0 4px 0 var(--pudk)}
+.pri:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 var(--pudk)}
+.pri:disabled{opacity:.45;box-shadow:none}
+.ghost{background:#fff;color:var(--pu);border:2px solid var(--line)}
+/* start */
+.hero{background:linear-gradient(180deg,#EADCF5 0,#F6EEFB 55%,var(--bg) 100%);padding:clamp(18px,4vw,40px) max(16px,5vw) 18px}
+.hero .in{max-width:1000px;margin:auto;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(14px,4vw,44px);align-items:center}
+.kicker{display:inline-block;background:#fff;color:var(--pu);border-radius:999px;padding:3px 14px;font-weight:800;font-size:15px;box-shadow:0 2px 8px rgba(123,31,162,.15)}
+.hero h1{font-size:clamp(32px,6vw,52px);margin:10px 0 12px;color:#2A1240}
+.hero h1 span{color:var(--pu)}
+.bubble{background:#fff;border-radius:20px;padding:14px 18px;font-size:18px;box-shadow:0 6px 20px rgba(42,18,64,.08);border-inline-start:6px solid var(--sand)}
+.bubble b{color:var(--pu)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.chips li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 6px;font-size:14.5px;font-weight:700;display:flex;align-items:center;gap:6px}
+.chips i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--pu);color:#fff;display:grid;place-items:center;font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.say{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--pu);border:2px solid var(--line)}
+.say.on,.listen.on{background:var(--gold);color:#3A2600;border-color:var(--gold)}
+.stand{position:relative;display:grid;place-items:center;padding-bottom:22px}
+.stand img{width:min(190px,48vw);height:auto;position:relative;z-index:1;filter:drop-shadow(0 16px 14px rgba(42,18,64,.18))}
+.stand::after{content:"";position:absolute;bottom:2px;width:min(230px,60vw);height:40px;border-radius:50%;background:radial-gradient(ellipse at center,#FFE082 0,#FFCA28 40%,rgba(255,202,40,.15) 70%,transparent 72%)}
+@media (prefers-reduced-motion:no-preference){.stand img{animation:hover 3.6s ease-in-out infinite}}
+@keyframes hover{50%{transform:translateY(-9px)}}
+.how{max-width:1000px;margin:auto;padding:14px max(16px,5vw) 30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;counter-reset:s}
+.how li{background:#fff;border:1px solid var(--line);border-top:5px solid var(--pu);border-radius:18px;padding:14px 16px;counter-increment:s;font-size:16px}
+.how li::before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--pu);color:#fff;font-weight:800;margin-bottom:6px}
+.how b{display:block;font-size:18px;margin-bottom:2px}
+.note{color:var(--soft);font-size:14px;max-width:1000px;margin:-14px auto 30px;padding:0 max(16px,5vw)}
+/* quiz */
+main{max-width:860px;margin:auto;padding:18px max(16px,4vw) 48px}
+.card{background:var(--card);border-radius:24px;padding:clamp(16px,3.5vw,28px);box-shadow:0 6px 24px rgba(74,20,140,.08);border:1px solid var(--line);border-top:6px solid var(--pu)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.dots{display:flex;gap:8px;list-style:none;margin:0;padding:0}
+.dots li{width:30px;height:30px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-size:14px;font-weight:800;color:var(--soft)}
+.dots li.now{background:var(--pu);color:#fff;box-shadow:0 0 0 4px #E1BEE7}
+.dots li.d1{background:var(--ok);color:#fff}.dots li.d2{background:var(--gold);color:#3A2600}.dots li.d0{background:var(--no);color:#fff}
+.skill{color:var(--soft);font-weight:700;font-size:15px}
+.stem{font-size:clamp(23px,4.2vw,30px);margin:14px 0 4px}
+.tip{margin:0 0 10px;color:var(--soft);font-size:16px}
+.listen{display:inline-flex;align-items:center;gap:8px;background:var(--opt);color:var(--pu);border:1px solid var(--line);min-height:44px;padding:6px 16px;font-size:16px}
+.pic{display:flex;flex-direction:column;align-items:center;margin:12px 0 4px;gap:4px}
+.pic svg{width:min(360px,92%);height:auto;border-radius:20px;border:1px solid var(--line)}
+.pic small{color:var(--soft);font-weight:700;font-size:14.5px}
+.stage{position:relative;margin-top:12px;background:radial-gradient(circle at 50% 42%,#FFFFFF 0,#F1E8F8 70%);border-radius:22px;border:1px solid var(--line);height:clamp(260px,42vh,380px);touch-action:none;overflow:hidden;cursor:pointer}
+.stage canvas{display:block;width:100%;height:100%}
+.stage .hand{position:absolute;inset-inline-start:10px;bottom:10px;white-space:nowrap;background:rgba(255,255,255,.88);border-radius:999px;padding:2px 12px;color:var(--soft);font-size:14px;font-weight:700;pointer-events:none;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.stage .err{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;color:var(--soft)}
+.nums{display:flex;gap:12px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.num{min-width:92px;min-height:70px;font-size:32px;font-family:"IBM Plex Sans Arabic",Tajawal,sans-serif;background:#fff;border:3px solid var(--line);color:var(--ink)}
+.num:hover:not(:disabled){border-color:var(--pu)}
+.num:disabled:not(.right):not(.wrong):not(.show){opacity:.4}
+.num.right{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.num.wrong{background:var(--nobg);border-color:#E57373;opacity:.7}
+.num.show{border-color:var(--ok);border-style:dashed;opacity:1}
+/* sort */
+.bench{border-radius:18px;padding:12px 10px 16px;background:linear-gradient(180deg,#F7E3B8,#EED19A);border:1px solid #E2BF7C;margin-top:12px}
+.bench .items{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:104px;align-items:center}
+.bench .empty{color:#7A5A1E;font-weight:700;font-size:15px}
+.it{display:flex;flex-direction:column;align-items:center;background:#fff;border:3px solid transparent;border-radius:16px;padding:6px 6px 4px;width:104px;min-height:96px;font-size:14px;font-weight:800;touch-action:none;user-select:none;-webkit-user-select:none;position:relative;box-shadow:0 2px 6px rgba(122,90,30,.15)}
+.it svg{width:76px;height:62px;pointer-events:none}
+.it span{pointer-events:none;line-height:1.2}
+.it.sel{border-color:var(--pu);box-shadow:0 0 0 4px rgba(123,31,162,.25);transform:translateY(-4px)}
+.it.drag{position:fixed;z-index:50;pointer-events:none;box-shadow:0 12px 26px rgba(0,0,0,.25);transform:scale(1.06)}
+.it.bad{border-color:#E57373;width:150px}
+.it .h{display:block;font-size:12.5px;font-weight:700;color:var(--hintink);background:var(--hint);border-radius:8px;padding:2px 4px;margin-top:3px}
+.it.lock{border-color:var(--ok)}
+.it.lock::after{content:"✓";position:absolute;top:-8px;inset-inline-start:-8px;width:24px;height:24px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:14px}
+.it.moved{border-color:var(--ok);border-style:dashed}
+.tbl{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}
+.tbl .ch,.tbl .rh{display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;font-weight:800;border-radius:12px;padding:6px 4px;line-height:1.25}
+.tbl .ch{background:var(--pubg);color:var(--pudk)}
+.tbl .rh{background:var(--sandbg);color:#7A4F00}
+.gate{border:3px dashed #C9BEDB;border-radius:18px;background:var(--opt);padding:8px;min-height:122px;display:flex;cursor:pointer}
+.gate.hot{background:var(--pubg);border-color:var(--pu)}
+.gate .slot{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-content:center;align-items:center;flex:1}
+.gate .slot .it{width:92px;min-height:84px}
+.gate .slot .it svg{width:62px;height:50px}
+.gate .nil{color:var(--soft);font-weight:700;font-size:14.5px;text-align:center}
+.chk{margin-top:12px}
+/* choices */
+.sols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.sol{display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:3px solid var(--line);padding:8px 6px;font-size:16px}
+.sol svg{width:min(96px,100%);height:auto}
+.sol:hover:not(:disabled){border-color:var(--pu)}
+.ask{font-weight:800;font-size:18px;margin:16px 0 4px}
+.opts{display:grid;gap:10px;margin-top:10px}
+.opt{text-align:start;background:#fff;border:3px solid var(--line);font-size:18px;padding:12px 16px;line-height:1.4}
+.opt:hover:not(:disabled){border-color:var(--pu)}
+.sol.right,.opt.right{border-color:var(--ok);background:var(--okbg)}
+.sol.wrong,.opt.wrong{border-color:#E57373;background:var(--nobg);opacity:.7}
+.sol.show,.opt.show{border-color:var(--ok);border-style:dashed}
+.nixsay{display:flex;gap:12px;align-items:center;margin-top:12px}
+.nixsay img{width:44px;height:auto;flex:none}
+.nixsay p{margin:0;background:var(--sandbg);border:2px solid #FFE082;border-radius:18px;padding:12px 16px;font-size:clamp(19px,3.4vw,22px);font-weight:800;color:#5D3B00;position:relative}
+.duo2{display:flex;justify-content:center;margin-top:8px}
+.duo2 svg{width:min(250px,70%);height:auto;background:var(--opt);border-radius:20px;border:1px solid var(--line)}
+/* feedback */
+.fb{margin-top:14px;border-radius:18px;padding:12px 16px;font-size:18px;display:flex;gap:12px;align-items:center}
+.fb img{flex:none;width:38px;height:auto}
+.fb strong{display:block;font-size:19px}
+.fb.ok{background:var(--okbg);color:#1B5E20}
+.fb.no{background:var(--hint);color:var(--hintink)}
+.fb.show{background:var(--blbg);color:#0D47A1}
+.fb.miss{background:var(--opt);color:var(--soft);font-size:16px}
+.nav{display:flex;margin-top:14px}
+/* result */
+.res{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(16px,4vw,34px);align-items:center}
+.medal{width:100%;max-width:220px;height:auto;margin:auto;display:block}
+.big{font-size:clamp(40px,8vw,58px);color:var(--pu)}
+.res h2{font-size:clamp(23px,4.2vw,30px);margin:6px 0 8px}
+.res p{margin:0 0 6px;font-size:18px}
+h3.sec{font-size:22px;margin:24px 0 10px;color:#2A1240}
+.sk{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.sk li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;background:var(--opt);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.sk i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800}
+.sk b{display:block;font-size:18px}
+.sk small{display:block;color:var(--soft);font-size:15px}
+.back{border-radius:18px;padding:14px 18px;margin-top:18px;background:var(--pubg);font-size:18px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.go2{background:var(--pu);color:#fff;text-decoration:none;display:inline-flex;align-items:center;border-radius:16px;min-height:48px;padding:10px 22px;font-weight:800;box-shadow:0 4px 0 var(--pudk)}
+#copied{color:var(--soft);font-size:15px;margin-top:8px}
+#copied:empty{display:none}
+@media(max-width:700px){.hero .in{grid-template-columns:minmax(0,1fr)}.stand{order:-1;padding-bottom:14px}.stand img{width:min(100px,28vw)}.stand::after{width:140px;height:26px}.bar b{font-size:13px}.how{grid-template-columns:minmax(0,1fr)}.res{grid-template-columns:minmax(0,1fr)}.medal{max-width:170px}}
+@media(max-width:520px){.tbl{grid-template-columns:54px minmax(0,1fr) minmax(0,1fr);gap:6px}.tbl .ch,.tbl .rh{font-size:13px}.gate{padding:5px}.it{width:92px}.gate .slot .it{width:78px;min-height:78px;font-size:13px}.gate .slot .it svg{width:54px;height:44px}.num{min-width:78px;font-size:28px}.sols{grid-template-columns:repeat(2,minmax(0,1fr))}.opt{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="bar"><b>تقييم المسار الثالث · مقارنة الأشكال الهندسية</b><button id="mute" class="mute" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path id="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span id="mutet">الصوت يعمل</span></button></div>
+
+<section id="start">
+  <div class="hero"><div class="in">
+    <div>
+      <span class="kicker">تقييم المسار الثالث · يحلّه كل تلميذ وحده</span>
+      <h1>اختبار <span>ختم مستكشف الأهرام</span></h1>
+      <div class="bubble">أنا <b>نِكس</b>! خرجتَ من الهرم، والآن جاء دور الاختبار. أجب وحدك عن <b>خمسة أسئلة</b> لتحصل على <b>ختم مستكشف الأهرام</b>.</div>
+      <ul class="chips" id="chips"></ul>
+      <div class="row">
+        <button id="go" class="pri" type="button">ابدأ الاختبار</button>
+        <button id="hello" class="say" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><span>استمع إلى نِكس</span></button>
+      </div>
+    </div>
+    <div class="stand"><img src="nix.png" alt="المساعد الآلي نِكس" width="226" height="440"></div>
+  </div></div>
+  <ol class="how">
+    <li><b>استمع وفكّر</b>نِكس يقرأ كل سؤال. اضغط «استمع» لتسمعه مرة أخرى.</li>
+    <li><b>دوّر والمس وصنّف</b>دوّر المجسم بإصبعك، والمس رؤوسه وأوجهه، وضع الأشياء في خاناتها.</li>
+    <li><b>احصل على الختم</b>إذا أخطأتَ أعطاك نِكس تلميحًا. أجب عن 4 أسئلة من 5 من أول محاولة لتتقن المسار.</li>
+  </ol>
+  <p class="note">لا يطلب الاختبار اسمك، ولا يحفظ أي بيانات. صورة نِكس مأخوذة من نموذج «Futuristic flying animated robot – Low poly» للمصمم mshayan02 على Sketchfab، بترخيص CC BY 4.0. الصوت: ElevenLabs.</p>
+</section>
+
+<main id="quiz" hidden>
+  <div class="card">
+    <div class="top"><ol class="dots" id="dots" aria-label="تقدّم الأسئلة"></ol><span class="skill" id="skill"></span></div>
+    <h2 class="stem" id="stem"></h2>
+    <p class="tip" id="tip"></p>
+    <button id="listen" class="listen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><span id="listent">استمع</span></button>
+    <div id="pic" class="pic" hidden></div>
+    <div id="stage" class="stage" hidden aria-label="مجسم ثلاثي الأبعاد: اسحب لتدويره، والمس لتختار"><span class="hand" id="hand"></span></div>
+    <div id="work"></div>
+    <div id="fb" aria-live="polite"></div>
+    <div class="nav"><button id="next" class="pri" type="button" hidden>التالي</button></div>
+  </div>
+</main>
+
+<main id="result" hidden>
+  <div class="card">
+    <div class="res">
+      <div id="medal"></div>
+      <div>
+        <div class="big" id="pts"></div>
+        <h2 id="rh"></h2>
+        <p id="rp"></p>
+      </div>
+    </div>
+    <div class="back" id="back"></div>
+    <h3 class="sec">مهاراتي في المسار الثالث</h3>
+    <ul class="sk" id="skills"></ul>
+    <div class="acts">
+      <a id="pyr" class="go2" href="../path3/" target="_blank" rel="noopener">ارجع إلى هرم نِكس</a>
+      <button id="again" class="ghost" type="button">أعد الاختبار</button>
+      <button id="copy" class="ghost" type="button">انسخ النتيجة للمعلم</button>
+    </div>
+    <p id="copied"></p>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- drawings ---------- */
+const INK = '#263238';
+const pg = (p,f,w=2.5) => '<polygon points="'+p+'" fill="'+f+'" stroke="'+INK+'" stroke-width="'+w+'" stroke-linejoin="round"/>';
+const dash = (x1,y1,x2,y2) => '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+INK+'" stroke-width="2.4" stroke-dasharray="6 5" stroke-opacity=".6"/>';
+const svg = (lab,body,vb='0 0 120 100') => '<svg viewBox="'+vb+'" role="img" aria-label="'+lab+'">'+body+'</svg>';
+const box = (x,y,w,h,d,f,t,s) => { const dx = d*.8, dy = d*.6;
+  return pg(x+','+y+' '+(x+w)+','+y+' '+(x+w)+','+(y+h)+' '+x+','+(y+h), f) + pg(x+','+y+' '+(x+w)+','+y+' '+(x+w+dx)+','+(y-dy)+' '+(x+dx)+','+(y-dy), t) + pg((x+w)+','+y+' '+(x+w+dx)+','+(y-dy)+' '+(x+w+dx)+','+(y+h-dy)+' '+(x+w)+','+(y+h), s); };
+const cylO = (cx,top,rx,ry,h,side,dark,cap,extra='') => '<rect x="'+(cx-rx)+'" y="'+top+'" width="'+(2*rx)+'" height="'+h+'" fill="'+side+'"/><ellipse cx="'+cx+'" cy="'+(top+h)+'" rx="'+rx+'" ry="'+ry+'" fill="'+side+'"/><rect x="'+(cx+rx*.45)+'" y="'+top+'" width="'+(rx*.55)+'" height="'+h+'" fill="'+dark+'" opacity=".55"/>'+extra+'<path d="M'+(cx-rx)+' '+top+' V'+(top+h)+' A'+rx+' '+ry+' 0 0 0 '+(cx+rx)+' '+(top+h)+' V'+top+'" fill="none" stroke="'+INK+'" stroke-width="2.5"/><ellipse cx="'+cx+'" cy="'+top+'" rx="'+rx+'" ry="'+ry+'" fill="'+cap+'" stroke="'+INK+'" stroke-width="2.5"/>';
+const SOL = {
+  pyr: svg('هرم', pg('60,12 22,78 70,90','#4DB6AC')+pg('60,12 70,90 102,68','#00897B')),
+  cube: svg('مكعب', box(26,40,46,46,32,'#FFA726','#FFCC80','#EF6C00')),
+  cone: svg('مخروط', '<path d="M60 12 L28 78 A32 10 0 0 0 92 78 Z" fill="#EC407A"/><path d="M60 12 L76 78 A32 10 0 0 0 92 78 Z" fill="#C2185B" opacity=".6"/><path d="M28 78 A32 10 0 0 1 92 78" fill="none" stroke="'+INK+'" stroke-opacity=".45" stroke-width="2.2" stroke-dasharray="6 5"/><path d="M60 12 L28 78 A32 10 0 0 0 92 78 Z" fill="none" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/>'),
+  cyl: svg('أسطوانة', cylO(60,22,30,9,58,'#1E88E5','#0D47A1','#90CAF9'))
+};
+const OBJ = {
+  dice: svg('حجر نرد', box(28,44,44,44,32,'#FFFFFF','#FAFAFA','#E3E7EC') + '<g fill="#C62828"><circle cx="40" cy="56" r="4"/><circle cx="50" cy="66" r="4"/><circle cx="60" cy="76" r="4"/></g><g fill="#263238"><circle cx="56" cy="31" r="3.4"/><circle cx="86" cy="52" r="3"/><circle cx="92" cy="70" r="3"/></g>'),
+  wafer: svg('قرن بسكويت البوظة', '<defs><pattern id="waf" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#E8A852"/><path d="M0 0 V9 M0 0 H9" stroke="#B9772A" stroke-width="2"/></pattern></defs><path d="M30 24 L60 94 L90 24 A30 9 0 0 1 30 24Z" fill="url(#waf)"/><path d="M30 24 L60 94 L90 24" fill="none" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="60" cy="24" rx="30" ry="9" fill="#F6D7A7" stroke="'+INK+'" stroke-width="2.5"/>'),
+  can: svg('علبة عصير', cylO(60,20,24,7,62,'#FB8C00','#E65100','#ECEFF1','<rect x="36" y="40" width="48" height="22" fill="#FFF3E0"/><circle cx="60" cy="51" r="7" fill="#FB8C00"/><path d="M60 44 q5 -5 9 -3 q-3 5 -9 3" fill="#43A047"/>')),
+  ball: svg('كرة قدم', '<circle cx="60" cy="52" r="36" fill="#FFFFFF"/><polygon points="60,40 71,48 67,61 53,61 49,48" fill="#263238"/><path d="M60 16 l-6 9 h12z M94 44 l-10 -2 l3 12z M26 44 l10 -2 l-3 12z M40 82 l4 -10 l8 7z M80 82 l-4 -10 l-8 7z" fill="#263238"/><path d="M60 40 V26 M71 48 L86 44 M67 61 L76 74 M53 61 L44 74 M49 48 L34 44" stroke="#263238" stroke-width="2"/><circle cx="60" cy="52" r="36" fill="none" stroke="'+INK+'" stroke-width="2.5"/>')
+};
+const GIZA = svg('أهرامات الجيزة في مصر', '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BBDEFB"/><stop offset="1" stop-color="#E3F2FD"/></linearGradient></defs><rect width="300" height="180" fill="url(#sky)"/><circle cx="246" cy="38" r="17" fill="#FFD54F"/><path d="M196 132 L232 84 L246 134Z" fill="#E7C88C"/><path d="M232 84 L246 134 L272 128Z" fill="#C9A060"/><path d="M196 132 L232 84 L246 134 M232 84 L272 128" fill="none" stroke="#8D6E3F" stroke-width="2" stroke-linejoin="round"/><path d="M40 146 L124 34 L156 152Z" fill="#EDCB86"/><path d="M124 34 L156 152 L226 136Z" fill="#C99A4A"/><g stroke="#B88A45" stroke-width="1.6" opacity=".6"><path d="M65 113 L146 114 M87 84 L139 87 M106 59 L131 61 M146 114 L200 107 M139 87 L174 80 M131 61 L152 56"/></g><path d="M40 146 L124 34 L156 152 M124 34 L226 136" fill="none" stroke="#7A5A2A" stroke-width="2.4" stroke-linejoin="round"/><path d="M0 146 Q70 136 150 152 T300 144 V180 H0Z" fill="#F2D59A"/><path d="M0 162 Q90 150 190 166 T300 160 V180 H0Z" fill="#E9C47C"/>', '0 0 300 180');
+const PYR5 = svg('هرم أحرفه المخفية مرسومة بخطوط منقّطة', pg('120,26 46,140 150,162','#4DB6AC',3)+pg('120,26 150,162 206,122','#00897B',3)+dash(120,26,98,104)+dash(98,104,46,140)+dash(98,104,206,122), '0 0 240 190');
+
+/* ---------- data ---------- */
+const PYRAMID = '../path3/';
+const Q = [
+  {t:'pyr', u:'خصائص الهرم', s:'كم حرفًا للهرم؟',
+   tip:'دوّر الهرم بإصبعك، والمس كل رأس ليضيء ويأخذ رقمًا. عندما تجد كل الرؤوس اختر عدد الأحرف.', hand:'اسحب للتدوير · المس الرؤوس', n:[5,8,12], a:8,
+   ok:'صحيح! للهرم 8 أحرف: 4 حول القاعدة، و4 تصعد إلى القمة.',
+   h:'الأحرف هي الخطوط التي تصل بين الرؤوس. عُدّ 4 أحرف حول القاعدة المربعة، ثم الأحرف التي تصعد إلى القمة. حاول مرة أخرى.',
+   r:'للهرم 8 أحرف: 4 حول القاعدة المربعة، و4 تصعد إلى القمة. انظر إليها مرقّمة.',
+   back:'ارجع إلى القفل 1 «سرّ الغرفة» في هرم نِكس.'},
+  {t:'cone', u:'خصائص المخروط', s:'المس رأس المخروط، ثم وجهه المستوي الدائري.',
+   tip:'دوّر المخروط إذا احتجت. المس الرأس أولًا، ثم الوجه المستوي الدائري.', hand:'اسحب للتدوير · المس للإجابة',
+   ok:'أحسنت! للمخروط رأس واحد، ووجه مستوٍ واحد على شكل دائرة.',
+   h:'الرأس هو النقطة المدببة في أعلى المخروط، والوجه المستوي الدائري هو القاعدة المسطحة في أسفله. حاول مرة أخرى.',
+   r:'انظر إلى الأجزاء المضيئة: الرأس في الأعلى، والوجه المستوي الدائري في الأسفل.',
+   back:'ارجع إلى القفل 2 «لغز المجسم الغامض»، واقرأ لغز المخروط.'},
+  {t:'sort', u:'التصنيف وفق خاصيتين', s:'ضع كل شيء في خانته المناسبة.',
+   tip:'اسحب كل شيء إلى خانته، أو المسه ثم المس الخانة. ثم اضغط «تحقّق».',
+   items:[['dice','حجر نرد',1],['ball','كرة قدم',2],['wafer','قرن بسكويت',0],['can','علبة عصير',2]],   /* 3rd value = right cell: 0 vertices+curved, 1 vertices only, 2 curved only, 3 neither */
+   hint:{dice:'حجر النرد مكعب: له 8 رؤوس، وكل أوجهه مستوية.', wafer:'قرن البسكويت مخروط: له رأس واحد، وسطح منحنٍ.', can:'علبة العصير أسطوانة: ليس لها رؤوس، ولها سطح منحنٍ.', ball:'الكرة سطحها كله منحنٍ، وليس لها رؤوس.'},
+   ok:'ممتاز! حجر النرد له رؤوس، وقرن البسكويت له رأس وسطح منحنٍ، والعلبة والكرة لهما سطح منحنٍ بلا رؤوس. وبقيت خانة فارغة.',
+   h:'بعض الأشياء رجعت إلى المصطبة. اقرأ التلميح تحت كل شيء، وحاول مرة أخرى.',
+   r:'انظر إلى الخانات: كل شيء الآن في مكانه الصحيح حسب الرؤوس والسطح المنحني.',
+   back:'ارجع إلى القفل 3 «خانات الخاصيتين» في هرم نِكس.'},
+  {t:'life', u:'وصف شيء من حياتي', s:'ما المجسم الأقرب إلى شكل الهرم الكبير؟',
+   tip:'هذه أهرامات الجيزة في مصر. اختر المجسم، ثم اختر الوصف الصحيح لخصائصه.',
+   sols:[['pyr','هرم'],['cone','مخروط'],['cube','مكعب'],['cyl','أسطوانة']], a:'pyr',
+   desc:['له رأس واحد، وله سطح منحنٍ.','له 5 رؤوس، وليس له سطح منحنٍ.','ليس له رؤوس، وله سطح منحنٍ.'], da:1,
+   ok:'رائع! الهرم الكبير يشبه الهرم: له 5 رؤوس، وليس له سطح منحنٍ.',
+   h:'انظر إلى القاعدة المربعة والأوجه المثلثة. ليس للهرم الكبير سطح منحنٍ. حاول مرة أخرى.',
+   r:'الهرم الكبير يشبه مجسم الهرم: قاعدته مربعة، وله 5 رؤوس، وليس له سطح منحنٍ.',
+   back:'ارجع إلى «باب الخروج» في هرم نِكس.'},
+  {t:'err', u:'اكتشاف الخطأ وتصحيحه', s:'هل أخطأ نِكس؟',
+   tip:'اقرأ ما قاله نِكس، وانظر إلى الهرم، ثم اختر الإجابة الصحيحة.', say:'«للهرم 4 أوجه فقط، لأن له 4 مثلثات.»',
+   opts:['كلام نِكس صحيح: للهرم 4 أوجه.','نسي نِكس القاعدة المربعة: للهرم 5 أوجه.','للهرم 8 أوجه، لأن له 8 أحرف.'], a:1,
+   ok:'أحسنت! لقد اكتشفتَ خطئي. نسيتُ القاعدة المربعة، فللهرم 5 أوجه.',
+   h:'انظر إلى أسفل الهرم. هل للهرم وجه هناك؟ حاول مرة أخرى.',
+   r:'كلامي كان خطأ. نسيتُ القاعدة المربعة: للهرم 4 أوجه مثلثة ووجه مربع، فله 5 أوجه.',
+   back:'ارجع إلى القفل 1 «سرّ الغرفة»، وعُدّ أوجه الغرفة الهرمية.'}
+];
+const NIX = '<img src="nix.png" alt="" width="226" height="440">';
+const counted = n => n === 1 ? 'رأسًا واحدًا' : n === 2 ? 'رأسين' : n + ' رؤوس';
+
+/* ---------- state ---------- */
+let S = {v:'start', i:0, res:[], att:0, done:false, mute:false, sel:null, step:0};
+try { S.mute = localStorage.getItem('nixMute') === '1'; } catch(e) {}
+function show(v){ for (const k of ['start','quiz','result']) $(k).hidden = k !== v; S.v = v; window.scrollTo({top:0}); }
+
+/* ---------- audio ---------- */
+let au = null, auKey = '';
+function stopAudio(){ if (au) { au.onended = au.onerror = null; au.pause(); au = null; } auKey = ''; $('listen').classList.remove('on'); $('hello').classList.remove('on'); $('listent').textContent = 'استمع'; }
+function play(k, btn){
+  stopAudio(); if (!k || (S.mute && !btn)) return;
+  try {
+    au = new Audio('audio/' + k + '.mp3'); auKey = k; au.onended = stopAudio; au.onerror = stopAudio;
+    if (btn) { btn.classList.add('on'); if (btn === $('listen')) $('listent').textContent = 'إيقاف'; }
+    const pr = au.play(); if (pr && pr.catch) pr.catch(stopAudio);
+  } catch(e) { stopAudio(); }
+}
+function toggle(k, btn){ if (au && auKey === k) stopAudio(); else play(k, btn); }
+function setMute(){ $('mute').setAttribute('aria-pressed', S.mute); $('mutet').textContent = S.mute ? 'الصوت متوقف' : 'الصوت يعمل'; $('wave').style.display = S.mute ? 'none' : ''; try { localStorage.setItem('nixMute', S.mute ? '1' : '0'); } catch(e) {} }
+
+/* ---------- 3D stage ---------- */
+const G3 = {};
+function initGL(){
+  if (G3.ok !== undefined) return G3.ok;
+  try {
+    if (!window.THREE) throw 0;
+    const R = new THREE.WebGLRenderer({antialias:true, alpha:true});
+    R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    $('stage').prepend(R.domElement);
+    const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(32, 1, .1, 50);
+    cam.position.set(0, 0, 5.4);
+    sc.add(new THREE.HemisphereLight(0xffffff, 0xB9A7CF, .85));
+    const dl = new THREE.DirectionalLight(0xffffff, .75); dl.position.set(-2.5, 3, 4); sc.add(dl); const dl2 = new THREE.DirectionalLight(0xffffff, .38); dl2.position.set(1.5, -3, 2.5); sc.add(dl2);
+    const piv = new THREE.Group(); sc.add(piv);
+    Object.assign(G3, {R, sc, cam, piv, rc:new THREE.Raycaster(), ok:true, yaw:-.5, pitch:.42, spin:true});
+    new ResizeObserver(fit).observe($('stage'));
+    fit(); bindStage(); loop();
+  } catch(e) {
+    G3.ok = false;
+    $('stage').innerHTML = '<div class="err">تعذّر عرض المجسم ثلاثي الأبعاد على هذا الجهاز. افتح الاختبار في متصفح حديث مثل Chrome أو Safari.</div>';
+  }
+  return G3.ok;
+}
+function fit(){
+  const el = $('stage'), w = el.clientWidth, h = el.clientHeight; if (!w || !h || !G3.R) return;
+  G3.R.setSize(w, h, false); G3.cam.aspect = w / h;
+  G3.cam.position.z = w / h < 1.1 ? 8.0 : 6.0; G3.cam.position.y = -.16; G3.cam.updateProjectionMatrix();
+}
+const V3 = (x,y,z) => new THREE.Vector3(x,y,z);
+const MAT = (c, o={}) => new THREE.MeshStandardMaterial(Object.assign({color:c, roughness:.55, metalness:.05}, o));
+const HIT = () => new THREE.MeshBasicMaterial({visible:false});
+function clear(){ const P = G3.piv; while (P.children.length) P.remove(P.children[0]); G3.glow = null; G3.flash = null; }
+function rod(a, b, r, mat){ const d = b.clone().sub(a); const e = new THREE.Mesh(new THREE.CylinderGeometry(r, r, d.length(), 10), mat); e.position.copy(a.clone().add(b).multiplyScalar(.5)); e.quaternion.setFromUnitVectors(V3(0,1,0), d.normalize()); return e; }
+function tri(pts, color, center){
+  const g = new THREE.BufferGeometry(); const p = pts.map(v => v.clone());
+  const n = p[1].clone().sub(p[0]).cross(p[2].clone().sub(p[0])); const mid = p.reduce((s,v) => s.add(v), V3(0,0,0)).multiplyScalar(1/p.length);
+  if (n.dot(mid.clone().sub(center)) < 0) p.reverse();
+  const arr = []; for (let i = 1; i < p.length - 1; i++) arr.push(...p[0].toArray(), ...p[i].toArray(), ...p[i+1].toArray());
+  g.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3)); g.computeVertexNormals();
+  return new THREE.Mesh(g, MAT(color, {flatShading:true}));
+}
+function label(n, bg='#7B1FA2', sc=.34){
+  const cv = document.createElement('canvas'); cv.width = cv.height = 128; const x = cv.getContext('2d');
+  x.fillStyle = bg; x.beginPath(); x.arc(64, 64, 56, 0, Math.PI*2); x.fill(); x.lineWidth = 10; x.strokeStyle = '#fff'; x.stroke();
+  x.fillStyle = '#fff'; x.font = 'bold 64px Tajawal, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(String(n), 64, 70);
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv), transparent:true, depthTest:false})); sp.scale.setScalar(sc); sp.renderOrder = 10; return sp;
+}
+function buildPyr(){
+  clear(); const P = G3.piv, s = .95, yb = -.78, A = V3(0, .98, 0), C = V3(0, -.3, 0);
+  const B = [V3(s,yb,s), V3(-s,yb,s), V3(-s,yb,-s), V3(s,yb,-s)], parts = [], verts = [], edges = [];
+  for (let i = 0; i < 4; i++) { const f = tri([A, B[i], B[(i+1)%4]], 0x26A69A, C); f.userData = {k:'f'}; P.add(f); parts.push(f); }
+  const base = tri(B, 0x26A69A, C); base.userData = {k:'f'}; P.add(base); parts.push(base);
+  const em = MAT(0x263238, {roughness:.4});
+  const pairs = []; for (let i = 0; i < 4; i++) pairs.push([B[i], B[(i+1)%4]]); for (let i = 0; i < 4; i++) pairs.push([B[i], A]);
+  pairs.forEach(([a,b]) => { const e = rod(a, b, .028, em.clone()); P.add(e); edges.push({m:e, mid:a.clone().add(b).multiplyScalar(.5)}); });
+  [A, ...B].forEach((p, i) => {
+    const dot = new THREE.Mesh(new THREE.SphereGeometry(.075, 18, 14), MAT(0x263238, {roughness:.4})); dot.position.copy(p); P.add(dot);
+    const hit = new THREE.Mesh(new THREE.SphereGeometry(.22, 12, 10), HIT()); hit.position.copy(p); hit.userData = {k:'v', i, dot, p, found:false}; P.add(hit); parts.push(hit); verts.push(hit);
+  });
+  Object.assign(G3, {parts, verts, edges, C, found:0, vlabels:[]});
+  G3.spin = !RM; G3.yaw = -.5; G3.pitch = .42;
+}
+function numberEdges(){
+  if (G3.edgesDone) return; G3.edgesDone = true;
+  (G3.vlabels || []).forEach(sp => sp.visible = false);
+  G3.edges.forEach((e, i) => { e.m.material.color.setHex(0xF9A825); e.m.scale.set(1.7, 1, 1.7); const sp = label(i + 1, '#E65100', .32); sp.position.copy(e.mid.clone().sub(G3.C).multiplyScalar(1.16).add(G3.C)); G3.piv.add(sp); });
+  G3.spin = !RM;
+}
+function buildCone(){
+  clear(); const P = G3.piv, r = .85, h = 1.8, parts = [];
+  const side = new THREE.Mesh(new THREE.ConeGeometry(r, h, 64, 1, true), MAT(0xEC407A)); side.userData = {k:'c', base:0xEC407A}; P.add(side); parts.push(side);
+  const base = new THREE.Mesh(new THREE.CircleGeometry(r, 64), MAT(0xF8BBD0)); base.position.y = -h/2; base.rotation.x = Math.PI/2; base.userData = {k:'f', base:0xF8BBD0}; P.add(base); parts.push(base);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(r, .025, 10, 72), MAT(0x263238, {roughness:.4})); rim.position.y = -h/2; rim.rotation.x = Math.PI/2; P.add(rim);
+  const apex = new THREE.Mesh(new THREE.SphereGeometry(.07, 18, 14), MAT(0x263238, {roughness:.4})); apex.position.y = h/2; apex.userData = {base:0x263238}; P.add(apex);
+  const hit = new THREE.Mesh(new THREE.SphereGeometry(.24, 12, 10), HIT()); hit.position.y = h/2; hit.userData = {k:'v'}; P.add(hit); parts.unshift(hit);
+  Object.assign(G3, {parts, side, base, apex});
+  G3.spin = !RM; G3.yaw = -.5; G3.pitch = -.36;
+}
+function bindStage(){
+  const el = $('stage'); let down = null, moved = false;
+  el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') G3.spin = false; });
+  el.addEventListener('pointerdown', e => { G3.spin = false; down = {x:e.clientX, y:e.clientY, yaw:G3.yaw, pitch:G3.pitch}; moved = false; try { el.setPointerCapture(e.pointerId); } catch(_) {} });
+  el.addEventListener('pointermove', e => {
+    if (!down) return; const dx = e.clientX - down.x, dy = e.clientY - down.y;
+    if (!moved && Math.hypot(dx, dy) > 7) moved = true;
+    if (moved) { G3.yaw = down.yaw + dx * .011; G3.pitch = Math.max(-1.2, Math.min(1.2, down.pitch + dy * .011)); }
+  });
+  el.addEventListener('pointerup', e => { if (down && !moved) tap3d(e); down = null; });
+  el.addEventListener('pointercancel', () => { down = null; });
+}
+function pick(e){
+  if (!G3.parts) return null;
+  const r = $('stage').getBoundingClientRect();
+  const m = new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  G3.piv.rotation.set(G3.pitch, G3.yaw, 0, 'XYZ'); G3.piv.updateMatrixWorld(true); G3.cam.updateMatrixWorld(true);
+  G3.rc.setFromCamera(m, G3.cam);
+  const hits = G3.rc.intersectObjects(G3.parts, false); return hits.length ? hits[0].object : null;
+}
+function paint(o, c, em){ o.material.color.setHex(c); o.material.emissive.setHex(em || 0); }
+function loop(){
+  requestAnimationFrame(loop);
+  if ($('stage').hidden || S.v !== 'quiz') return;
+  if (G3.spin) G3.yaw += .004;
+  G3.piv.rotation.set(G3.pitch, G3.yaw, 0, 'XYZ');
+  if (G3.glow) { const k = .5 + .5 * Math.sin(performance.now() / 1000 * 4); for (const g of G3.glow) g.material.emissive.setRGB(.5*k, .36*k, 0); }
+  G3.R.render(G3.sc, G3.cam);
+}
+
+/* ---------- quiz flow ---------- */
+function dots(){
+  $('dots').innerHTML = Q.map((q, i) => {
+    const r = S.res[i], c = i === S.i && S.v === 'quiz' && r === undefined ? 'now' : r === 1 ? 'd1' : r === .5 ? 'd2' : r === 0 ? 'd0' : '';
+    return '<li class="'+c+'" aria-label="السؤال '+(i+1)+'">'+(i+1)+'</li>';
+  }).join('');
+}
+function fb(kind, title, text){ $('fb').innerHTML = kind ? '<div class="fb '+kind+'">'+NIX+'<div>'+(title ? '<strong>'+esc(title)+'</strong>' : '')+esc(text)+'</div></div>' : ''; }
+function seeFb(){ const el = $('next').hidden ? $('fb') : $('next'); if (el && el.getBoundingClientRect().bottom > innerHeight) el.scrollIntoView({block:'end', behavior: RM ? 'auto' : 'smooth'}); }
+function renderQ(){
+  const q = Q[S.i]; S.att = 0; S.done = false; S.sel = null; S.step = 0; G3.edgesDone = false;
+  dots(); $('skill').textContent = 'المهارة: ' + q.u;
+  $('stem').textContent = q.s; $('tip').textContent = q.tip;
+  fb(); $('next').hidden = true; $('work').innerHTML = '';
+  $('pic').hidden = q.t !== 'life'; $('stage').hidden = !(q.t === 'pyr' || q.t === 'cone');
+  if (q.t === 'pyr' || q.t === 'cone') {
+    $('hand').textContent = q.hand;
+    if (initGL()) { q.t === 'pyr' ? buildPyr() : buildCone(); fit(); }
+    if (q.t === 'pyr') $('work').innerHTML = '<div class="nums">' + q.n.map(v => '<button class="num" type="button" data-v="'+v+'" disabled>'+v+'</button>').join('') + '</div>';
+    if (q.t === 'pyr' && G3.ok === false) document.querySelectorAll('.num').forEach(b => b.disabled = false);
+  }
+  if (q.t === 'sort') renderSort(q);
+  if (q.t === 'life') {
+    $('pic').innerHTML = GIZA + '<small>أهرامات الجيزة في مصر</small>';
+    $('work').innerHTML = '<div class="sols">' + q.sols.map(([id, name]) => '<button class="sol" type="button" data-v="'+id+'">'+SOL[id]+'<span>'+esc(name)+'</span></button>').join('') + '</div><div id="step2"></div>';
+  }
+  if (q.t === 'err') $('work').innerHTML = '<div class="nixsay">'+NIX+'<p>'+esc(q.say)+'</p></div><div class="duo2">'+PYR5+'</div>' + optsHTML(q.opts);
+  if (S.mute) stopAudio(); else play('q' + (S.i + 1), $('listen'));
+}
+const optsHTML = list => '<div class="opts">' + list.map((t, i) => '<button class="opt" type="button" data-d="'+i+'">'+esc(t)+'</button>').join('') + '</div>';
+function finish(score, kind){
+  S.res[S.i] = score; S.done = true; dots();
+  const q = Q[S.i], k = S.i + 1;
+  if (kind === 'ok') { fb('ok', 'إجابة صحيحة', q.ok); play('ok' + k); }
+  else { fb('show', 'انظر إلى الإجابة الصحيحة', q.r); play('r' + k); }
+  $('next').hidden = false; $('next').textContent = S.i === Q.length - 1 ? 'اعرض نتيجتي' : 'التالي';
+  $('next').focus({preventScroll:true}); seeFb();
+}
+function wrong(){
+  if (S.att === 0) { S.att = 1; fb('no', 'حاول مرة أخرى', Q[S.i].h); play('h' + (S.i + 1)); seeFb(); return false; }
+  return true;
+}
+function lock(sel){ document.querySelectorAll(sel).forEach(b => b.disabled = true); }
+/* numbers (pyramid edges) */
+function chooseNum(b){
+  if (S.done) return; const q = Q[S.i], v = +b.dataset.v;
+  if (v === q.a) { b.classList.add('right'); lock('.num'); if (G3.edges) numberEdges(); finish(S.att ? .5 : 1, 'ok'); return; }
+  b.classList.add('wrong'); b.disabled = true;
+  if (wrong()) { lock('.num'); document.querySelector('.num[data-v="'+q.a+'"]').classList.add('show'); if (G3.edges) numberEdges(); finish(0, 'show'); }
+}
+/* 3D taps */
+function tap3d(e){
+  const q = Q[S.i]; if (S.done) return;
+  const o = pick(e);
+  if (q.t === 'pyr') return tapPyr(o);
+  if (q.t === 'cone') return tapCone(o);
+}
+function tapPyr(o){
+  if (G3.found >= 5) return;
+  if (!o) { fb('miss', '', 'المس الهرم نفسه، لا المكان حوله.'); return; }
+  if (o.userData.k !== 'v') { fb('miss', '', 'هذا وجه من أوجه الهرم. المس النقطة الصغيرة في زاوية الهرم لتعدّ الرؤوس.'); return; }
+  if (o.userData.found) { fb('miss', '', 'عددتَ هذا الرأس من قبل. دوّر الهرم، وابحث عن رأس آخر.'); return; }
+  o.userData.found = true; G3.found++;
+  paint(o.userData.dot, 0x7B1FA2, 0x2A0040); o.userData.dot.scale.setScalar(1.6);
+  const sp = label(G3.found); sp.position.copy(o.userData.p.clone().sub(G3.C).multiplyScalar(1.3).add(G3.C)); G3.piv.add(sp); G3.vlabels.push(sp);
+  $('hand').textContent = 'الرؤوس التي عددتَها: ' + G3.found;
+  if (G3.found < 5) { fb('miss', '', 'عددتَ ' + counted(G3.found) + '. دوّر الهرم، وابحث عن بقية الرؤوس، ولا تنسَ الرأس المخفي خلفه.'); return; }
+  fb('miss', '', 'وجدتَ كل الرؤوس: للهرم 5 رؤوس. الآن اختر: كم حرفًا للهرم؟');
+  document.querySelectorAll('.num').forEach(b => b.disabled = false); seeFb();
+  const n = document.querySelector('.nums'); if (n && n.getBoundingClientRect().bottom > innerHeight) n.scrollIntoView({block:'end', behavior: RM ? 'auto' : 'smooth'});
+}
+function tapCone(o){
+  if (!o) { fb('miss', '', 'المس المخروط نفسه، لا المكان حوله.'); return; }
+  const want = S.step === 0 ? 'v' : 'f', k = o.userData.k;
+  if (k === want) {
+    if (want === 'v') { paint(G3.apex, 0x43A047, 0x0B3D12); G3.apex.scale.setScalar(2.4); S.step = 1; fb('miss', '', 'أحسنت، هذا هو الرأس. الآن المس الوجه المستوي الدائري.'); return; }
+    paint(G3.base, 0x43A047, 0x0B3D12); G3.spin = false; finish(S.att ? .5 : 1, 'ok'); return;
+  }
+  if (k === 'v' && S.step === 1) { fb('miss', '', 'لمستَ الرأس من قبل. الآن المس الوجه المستوي الدائري.'); return; }
+  const t = k === 'v' ? G3.apex : o;
+  if (G3.flash && G3.flash !== t) { paint(G3.flash, G3.flash.userData.base); }
+  paint(t, 0xE53935, 0x3A0000); G3.flash = t;
+  setTimeout(() => { if (G3.flash === t && !S.done) { paint(t, t.userData.base); G3.flash = null; } }, 1100);
+  if (wrong()) {
+    if (G3.flash) { paint(G3.flash, G3.flash.userData.base); G3.flash = null; }
+    paint(G3.apex, 0xFFB300); G3.apex.scale.setScalar(2.4); paint(G3.base, 0xFFB300); G3.glow = [G3.apex, G3.base]; G3.spin = !RM; finish(0, 'show');
+  }
+}
+/* sort into the 2 x 2 table */
+const CELLS = ['له رؤوس، وله سطح منحنٍ', 'له رؤوس، وليس له سطح منحنٍ', 'ليس له رؤوس، وله سطح منحنٍ', 'ليس له رؤوس، وليس له سطح منحنٍ'];
+function renderSort(q){
+  const cell = k => '<div class="gate" data-k="'+k+'" role="button" tabindex="0" aria-label="خانة: '+CELLS[k]+'"><div class="slot"></div></div>';
+  $('work').innerHTML = '<div class="bench"><div class="items" id="belt"></div></div>'
+    + '<div class="tbl" id="gates"><span></span><b class="ch">له سطح منحنٍ</b><b class="ch">ليس له سطح منحنٍ</b><b class="rh">له رؤوس</b>'+cell(0)+cell(1)+'<b class="rh">ليس له رؤوس</b>'+cell(2)+cell(3)+'</div>'
+    + '<button id="chk" class="pri chk" type="button" disabled>تحقّق</button>';
+  $('belt').innerHTML = q.items.map(([id, name, g]) => '<button class="it" type="button" data-id="'+id+'" data-g="'+g+'" aria-label="'+esc(name)+'">'+OBJ[id]+'<span>'+esc(name)+'</span></button>').join('');
+  document.querySelectorAll('#work .it').forEach(bindItem);
+  document.querySelectorAll('#work .gate').forEach(g => {
+    g.addEventListener('click', e => { if (e.target.closest('.it')) return; if (S.sel) put(S.sel, g); });
+    g.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && S.sel) { e.preventDefault(); put(S.sel, g); } });
+  });
+  $('chk').addEventListener('click', checkSort); syncSort();
+}
+function bindItem(it){
+  let d = null;
+  it.addEventListener('pointerdown', e => { if (it.classList.contains('lock') || S.done) return; d = {x:e.clientX, y:e.clientY, drag:false}; try { it.setPointerCapture(e.pointerId); } catch(_) {} });
+  it.addEventListener('pointermove', e => {
+    if (!d) return; const dx = e.clientX - d.x, dy = e.clientY - d.y;
+    if (!d.drag && Math.hypot(dx, dy) > 8) { const r = it.getBoundingClientRect(); d.drag = true; d.ox = e.clientX - r.left; d.oy = e.clientY - r.top; d.ph = document.createElement('div'); d.ph.style.cssText = 'width:'+r.width+'px;height:'+r.height+'px'; it.after(d.ph); it.classList.add('drag'); it.style.width = r.width + 'px'; select(null); }
+    if (d.drag) { it.style.left = (e.clientX - d.ox) + 'px'; it.style.top = (e.clientY - d.oy) + 'px'; const g = gateAt(e.clientX, e.clientY); document.querySelectorAll('.gate').forEach(x => x.classList.toggle('hot', x === g)); }
+  });
+  const end = e => {
+    if (!d) return; const was = d; d = null;
+    if (!was.drag) { if (it.closest('.slot')) { if (S.sel && S.sel !== it) put(S.sel, it.closest('.gate')); else back(it); } else select(S.sel === it ? null : it); return; }
+    it.classList.remove('drag'); it.style.left = it.style.top = it.style.width = ''; was.ph.remove();
+    document.querySelectorAll('.gate').forEach(x => x.classList.remove('hot'));
+    const g = e && e.type === 'pointerup' ? gateAt(e.clientX, e.clientY) : null;
+    if (g) put(it, g); else if (it.closest('.slot')) back(it);
+  };
+  it.addEventListener('pointerup', end); it.addEventListener('pointercancel', end);
+  it.addEventListener('keydown', e => { if (S.done) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (it.closest('.slot')) back(it); else select(S.sel === it ? null : it); } });
+}
+function gateAt(x, y){ for (const el of document.elementsFromPoint(x, y)) { const g = el.closest && el.closest('.gate'); if (g) return g; } return null; }
+function select(it){ S.sel = it; document.querySelectorAll('#work .it').forEach(x => x.classList.toggle('sel', x === it)); if (it) fb('miss', '', 'الآن المس الخانة المناسبة في الجدول.'); }
+function put(it, g){ it.classList.remove('bad'); const h = it.querySelector('.h'); if (h) h.remove(); g.querySelector('.slot').append(it); select(null); fb(); syncSort(); }
+function back(it){ if (it.classList.contains('lock') || S.done) return; $('belt').append(it); syncSort(); }
+function syncSort(){
+  const n = $('belt').querySelectorAll('.it').length; $('chk').disabled = n > 0 || S.done;
+  const msg = S.done ? 'انتهى التصنيف.' : 'المصطبة فارغة. اضغط «تحقّق».';
+  let em = $('belt').querySelector('.empty'); if (!n && !em) { $('belt').insertAdjacentHTML('beforeend', '<span class="empty"></span>'); em = $('belt').querySelector('.empty'); } if (em) { if (n) em.remove(); else em.textContent = msg; }
+}
+function markEmpty(){ document.querySelector('.bench').hidden = true; document.querySelectorAll('#gates .gate').forEach(g => { if (!g.querySelector('.it')) g.querySelector('.slot').innerHTML = '<span class="nil">خانة فارغة: لا يوجد هنا مجسم من مجسماتنا</span>'; }); }
+function checkSort(){
+  if (S.done) return; const q = Q[S.i]; const bad = [];
+  document.querySelectorAll('#gates .gate').forEach(g => g.querySelectorAll('.it').forEach(it => { if (!it.classList.contains('lock') && +it.dataset.g !== +g.dataset.k) bad.push(it); }));
+  if (!bad.length) { document.querySelectorAll('#gates .it').forEach(it => it.classList.add('lock')); $('chk').hidden = true; markEmpty(); finish(S.att ? .5 : 1, 'ok'); syncSort(); return; }
+  document.querySelectorAll('#gates .it').forEach(it => { if (!bad.includes(it)) it.classList.add('lock'); });
+  if (S.att === 0) {
+    bad.forEach(it => { it.classList.add('bad'); it.insertAdjacentHTML('beforeend', '<span class="h">'+esc(q.hint[it.dataset.id])+'</span>'); $('belt').append(it); });
+    syncSort(); wrong(); return;
+  }
+  bad.forEach(it => { it.classList.add('moved'); document.querySelector('#gates .gate[data-k="'+it.dataset.g+'"] .slot').append(it); });
+  $('chk').hidden = true; S.done = true; markEmpty(); syncSort(); finish(0, 'show');
+}
+/* choices */
+function chooseSol(b){
+  const q = Q[S.i]; if (S.done || S.step !== 0) return;
+  if (b.dataset.v === q.a) {
+    b.classList.add('right'); lock('.sol'); S.step = 1;
+    $('step2').innerHTML = '<p class="ask">اختر الوصف الصحيح لخصائص الهرم الكبير:</p>' + optsHTML(q.desc);
+    fb('miss', '', 'صحيح، الهرم الكبير يشبه الهرم. الآن اختر الوصف الصحيح لخصائصه.');
+    const s = $('step2'); if (s.getBoundingClientRect().bottom > innerHeight) s.scrollIntoView({block:'end', behavior: RM ? 'auto' : 'smooth'});
+    return;
+  }
+  b.classList.add('wrong'); b.disabled = true;
+  if (wrong()) {
+    lock('.sol'); document.querySelector('.sol[data-v="'+q.a+'"]').classList.add('show');
+    $('step2').innerHTML = '<p class="ask">وصف خصائص الهرم الكبير:</p>' + optsHTML(q.desc); lock('.opt'); document.querySelector('.opt[data-d="'+q.da+'"]').classList.add('show');
+    finish(0, 'show');
+  }
+}
+function chooseOpt(b){
+  const q = Q[S.i]; if (S.done) return; const v = +b.dataset.d, a = q.t === 'life' ? q.da : q.a;
+  if (v === a) { b.classList.add('right'); lock('.opt'); finish(S.att ? .5 : 1, 'ok'); return; }
+  b.classList.add('wrong'); b.disabled = true;
+  if (wrong()) { lock('.opt'); document.querySelector('.opt[data-d="'+a+'"]').classList.add('show'); finish(0, 'show'); }
+}
+function next(){ if (!S.done) return; stopAudio(); G3.glow = null; if (S.i < Q.length - 1) { S.i++; renderQ(); } else result(); }
+
+/* ---------- result ---------- */
+function sealPts(cx, cy, r1, r2, n){ const p = []; for (let i = 0; i < n*2; i++) { const r = i % 2 ? r2 : r1, a = Math.PI*i/n - Math.PI/2; p.push((cx + r*Math.cos(a)).toFixed(1) + ',' + (cy + r*Math.sin(a)).toFixed(1)); } return p.join(' '); }
+const STAR = (cx, cy, r, f, s) => '<polygon points="'+sealPts(cx, cy, r, r*.45, 5)+'" fill="'+f+'" stroke="'+s+'" stroke-width="2.5" stroke-linejoin="round"/>';
+const SEAL = '<svg class="medal" viewBox="0 0 220 250" role="img" aria-label="ختم مستكشف الأهرام"><path d="M72 196 L56 246 L78 236 L90 254 L104 204Z" fill="#8E24AA"/><path d="M148 196 L164 246 L142 236 L130 254 L116 204Z" fill="#6A1B9A"/>'
+  + '<polygon points="'+sealPts(110,130,94,84,22)+'" fill="#F9A825" stroke="#C17900" stroke-width="3" stroke-linejoin="round"/><circle cx="110" cy="130" r="74" fill="#7B1FA2"/><circle cx="110" cy="130" r="62" fill="#FFF8E1"/>'
+  + '<polygon points="88,100 58,158 96,168" fill="#4DB6AC" stroke="#263238" stroke-width="3" stroke-linejoin="round"/><polygon points="88,100 96,168 122,150" fill="#00897B" stroke="#263238" stroke-width="3" stroke-linejoin="round"/>'
+  + '<path d="M142 104 L122 158 A20 6.5 0 0 0 162 158 Z" fill="#EC407A" stroke="#263238" stroke-width="3" stroke-linejoin="round"/><path d="M142 104 L152 158 A20 6.5 0 0 0 162 158 Z" fill="#C2185B" opacity=".55"/>'
+  + STAR(114, 86, 13, '#F9A825', '#C17900') + '<circle cx="110" cy="182" r="0" fill="none"/></svg>';
+const TRY = '<svg class="medal" viewBox="0 0 220 250" role="img" aria-label="ختم لم يكتمل بعد"><polygon points="'+sealPts(110,130,94,84,22)+'" fill="#F1EEF5" stroke="#C9BEDB" stroke-width="3" stroke-dasharray="10 8" stroke-linejoin="round"/><circle cx="110" cy="130" r="62" fill="#FAF8FD" stroke="#C9BEDB" stroke-width="3"/><g opacity=".45"><polygon points="98,96 66,160 106,170" fill="#B0BEC5" stroke="#455A64" stroke-width="3" stroke-linejoin="round"/><polygon points="98,96 106,170 136,150" fill="#90A4AE" stroke="#455A64" stroke-width="3" stroke-linejoin="round"/></g></svg>';
+function result(){
+  stopAudio(); dots();
+  const first = S.res.filter(r => r === 1).length, pass = first >= 4;
+  $('medal').innerHTML = pass ? SEAL : TRY;
+  $('pts').textContent = first + ' من 5';
+  $('rh').textContent = pass ? 'مبروك! حصلتَ على ختم مستكشف الأهرام' : 'أحسنتَ المحاولة! الختم ينتظرك';
+  $('rp').textContent = 'أجبتَ إجابة صحيحة من أول محاولة عن ' + first + ' من 5 أسئلة. معيار الإتقان: 4 من 5.';
+  $('back').innerHTML = pass ? 'أتقنتَ المسار الثالث. <b>ارجع إلى الكتاب، واضغط «واجهة الهدف التعليمي»</b>.'
+                            : 'ارجع إلى أقفال الهرم المكتوبة تحت في «هرم نِكس»، ثم <b>أعد الاختبار</b>.';
+  $('pyr').hidden = pass;
+  $('skills').innerHTML = Q.map((q, i) => {
+    const r = S.res[i], c = r === 1 ? 'var(--ok)' : r === .5 ? 'var(--gold)' : 'var(--no)';
+    const m = r === 1 ? 'صحيحة من أول محاولة' : r === .5 ? 'صحيحة بعد التلميح · ' + q.back : 'تحتاج إلى مراجعة · ' + q.back;
+    return '<li><i style="background:'+c+'">'+(r === 1 ? '✓' : r === .5 ? '!' : '✗')+'</i><div><b>'+esc(q.u)+'</b><small>'+esc(m)+'</small></div></li>';
+  }).join('');
+  $('copied').textContent = ''; S.pass = pass; S.first = first;
+  show('result'); play(pass ? 'pass' : 'fail');
+}
+
+/* ---------- boot ---------- */
+function begin(){ stopAudio(); S.i = 0; S.res = []; show('quiz'); renderQ(); }
+function start(saved){
+  if (saved && saved.v) { S.v = saved.v; S.i = saved.i | 0; S.res = Array.isArray(saved.res) ? saved.res : []; }
+  $('chips').innerHTML = Q.map((q, i) => '<li><i>'+(i+1)+'</i>'+esc(q.u)+'</li>').join('');
+  setMute();
+  $('mute').addEventListener('click', () => { S.mute = !S.mute; setMute(); if (S.mute) stopAudio(); });
+  $('hello').addEventListener('click', () => toggle('intro', $('hello')));
+  $('go').addEventListener('click', begin);
+  $('again').addEventListener('click', begin);
+  $('listen').addEventListener('click', () => toggle('q' + (S.i + 1), $('listen')));
+  $('work').addEventListener('click', e => {
+    const n = e.target.closest('.num'); if (n && !n.disabled) return chooseNum(n);
+    const s = e.target.closest('.sol'); if (s && !s.disabled) return chooseSol(s);
+    const o = e.target.closest('.opt'); if (o && !o.disabled) return chooseOpt(o);
+  });
+  $('next').addEventListener('click', next);
+  $('copy').addEventListener('click', async () => {
+    const t = 'تقييم المسار الثالث (ختم مستكشف الأهرام): ' + S.first + ' من 5 – ' + (S.pass ? 'أتقن المسار' : 'يحتاج إلى مراجعة');
+    try { await navigator.clipboard.writeText(t); $('copied').textContent = 'تم النسخ: ' + t; }
+    catch(e) { $('copied').textContent = t; }
+  });
+  window.claude?.hot?.snapshot?.(() => ({v:S.v, i:S.i, res:S.res}));
+  if (S.v === 'quiz') { S.res = S.res.slice(0, S.i); show('quiz'); renderQ(); }
+  else if (S.v === 'result' && S.res.length === Q.length) result();
+  else show('start');
+  window.__S = S; window.__G3 = G3; window.__Q = Q;
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
