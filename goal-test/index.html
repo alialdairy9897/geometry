@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار نواة التوازن</title>
+<meta name="claude:search" content="تقييم الهدف التعليمي لدرس مقارنة الأشكال الهندسية للصف الثاني: ستة أسئلة مقارنة بصوت المساعد الآلي نِكس بعد نشاط انهيار الأكوان الهندسية، ثلاثة عن وجه الشبه وثلاثة عن وجه الاختلاف بين المكعب ومتوازي المستطيلات والأسطوانة والكرة، مع مجسمات ثلاثية الأبعاد ومنحدر يتدحرج عليه المجسمان. يتحقق الهدف بأربع إجابات صحيحة من أول محاولة منها سؤال شبه وسؤال اختلاف، ويحصل التلميذ على شارة حارس الأكوان وبطاقة مقارنته.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#FBF6F2;--card:#FFFFFF;--ink:#2A1E16;--soft:#6B5D52;--line:#F0E1D4;--pu:#E65100;--pudk:#A33A00;--pubg:#FFF0E3;--sand:#FFB300;--sandbg:#FFF8E1;--teal:#00897B;--tealbg:#E0F2F1;--bl:#1565C0;--blbg:#E3F2FD;--ok:#2E7D32;--okbg:#E8F5E9;--no:#C62828;--nobg:#FFEBEE;--hint:#FFF4E0;--hintink:#8A4B00;--gold:#FFB300;--opt:#FFFBF7}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Tajawal,"Segoe UI",Tahoma,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"IBM Plex Sans Arabic",Tajawal,Tahoma,Arial,sans-serif;line-height:1.15;margin:0}
+button{font:inherit;font-weight:800;cursor:pointer;border:0;border-radius:16px;min-height:48px;padding:10px 22px;color:inherit;background:none}
+button:focus-visible,a:focus-visible{outline:3px solid var(--bl);outline-offset:2px}
+button:disabled{cursor:default}
+a{color:inherit}
+[hidden]{display:none!important}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(16px,4vw);background:var(--pu);color:#fff}
+.bar b{font-size:15px;font-weight:700}
+.mute{white-space:nowrap;flex:none;background:rgba(255,255,255,.2);color:#fff;min-height:40px;padding:6px 14px;font-size:15px;display:inline-flex;gap:8px;align-items:center}
+.mute svg,.listen svg,.say svg{width:21px;height:21px;flex:none}
+.pri{background:var(--pu);color:#fff;font-size:19px;box-shadow:0 4px 0 var(--pudk)}
+.pri:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 var(--pudk)}
+.pri:disabled{opacity:.45;box-shadow:none}
+.ghost{background:#fff;color:var(--pu);border:2px solid var(--line)}
+/* start */
+.hero{background:linear-gradient(180deg,#FFE2C8 0,#FFF1E4 55%,var(--bg) 100%);padding:clamp(18px,4vw,40px) max(16px,5vw) 18px}
+.hero .in{max-width:1000px;margin:auto;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(14px,4vw,44px);align-items:center}
+.kicker{display:inline-block;background:#fff;color:var(--pu);border-radius:999px;padding:3px 14px;font-weight:800;font-size:15px;box-shadow:0 2px 8px rgba(230,81,0,.15)}
+.hero h1{font-size:clamp(32px,6vw,52px);margin:10px 0 12px;color:#3E2012}
+.hero h1 span{color:var(--pu)}
+.bubble{background:#fff;border-radius:20px;padding:14px 18px;font-size:18px;box-shadow:0 6px 20px rgba(62,32,18,.08);border-inline-start:6px solid var(--sand)}
+.bubble b{color:var(--pu)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.chips li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 6px;font-size:14.5px;font-weight:700;display:flex;align-items:center;gap:6px}
+.chips i{font-style:normal;width:24px;height:24px;border-radius:50%;color:#fff;display:grid;place-items:center;font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.say{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--pu);border:2px solid var(--line)}
+.say.on,.listen.on{background:var(--gold);color:#3A2600;border-color:var(--gold)}
+.stand{position:relative;display:grid;place-items:center;padding-bottom:22px}
+.stand img{width:min(190px,48vw);height:auto;position:relative;z-index:1;filter:drop-shadow(0 16px 14px rgba(62,32,18,.18))}
+.stand::after{content:"";position:absolute;bottom:2px;width:min(230px,60vw);height:40px;border-radius:50%;background:radial-gradient(ellipse at center,#FFE082 0,#FFB74D 40%,rgba(255,183,77,.15) 70%,transparent 72%)}
+@media (prefers-reduced-motion:no-preference){.stand img{animation:hover 3.6s ease-in-out infinite}}
+@keyframes hover{50%{transform:translateY(-9px)}}
+.how{max-width:1000px;margin:auto;padding:14px max(16px,5vw) 30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;counter-reset:s}
+.how li{background:#fff;border:1px solid var(--line);border-top:5px solid var(--pu);border-radius:18px;padding:14px 16px;counter-increment:s;font-size:16px}
+.how li::before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--pu);color:#fff;font-weight:800;margin-bottom:6px}
+.how b{display:block;font-size:18px;margin-bottom:2px}
+.note{color:var(--soft);font-size:14px;max-width:1000px;margin:-14px auto 30px;padding:0 max(16px,5vw)}
+/* quiz */
+main{max-width:860px;margin:auto;padding:18px max(16px,4vw) 48px}
+.card{background:var(--card);border-radius:24px;padding:clamp(16px,3.5vw,28px);box-shadow:0 6px 24px rgba(120,50,0,.08);border:1px solid var(--line);border-top:6px solid var(--pu)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.dots{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.dots li{width:34px;height:34px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:#E9DDD3;display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--soft)}
+.dots li.now{background:var(--pu);color:#fff}
+.dots li.d1{background:var(--ok);color:#fff}.dots li.d2{background:var(--gold);color:#3A2600}.dots li.d0{background:#BDB2A8;color:#fff}
+.kind{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 12px;font-weight:800;font-size:14.5px}
+.kind.sim{background:var(--tealbg);color:#00695C}
+.kind.dif{background:var(--pubg);color:var(--pudk)}
+.stem{font-size:clamp(23px,4.2vw,30px);margin:12px 0 4px}
+.tip{margin:0 0 10px;color:var(--soft);font-size:16px}
+.listen{display:inline-flex;align-items:center;gap:8px;background:var(--opt);color:var(--pu);border:1px solid var(--line);min-height:44px;padding:6px 16px;font-size:16px}
+.stage{position:relative;margin-top:12px;background:radial-gradient(circle at 50% 40%,#FFFFFF 0,#FBEBDD 72%);border-radius:22px;border:1px solid var(--line);height:clamp(250px,40vh,360px);touch-action:none;overflow:hidden;cursor:pointer}
+.stage canvas{display:block;width:100%;height:100%}
+.stage .hand{position:absolute;inset-inline-start:10px;top:10px;white-space:nowrap;background:rgba(255,255,255,.9);border-radius:999px;padding:2px 12px;color:var(--soft);font-size:14px;font-weight:700;pointer-events:none;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.stage .nm{position:absolute;bottom:10px;transform:translateX(-50%);white-space:nowrap;background:#fff;border:2px solid var(--line);border-radius:999px;padding:1px 12px;font-weight:800;font-size:15px;pointer-events:none}
+.stage .err{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;color:var(--soft)}
+.roll{display:flex;justify-content:center;margin-top:10px}
+.rollb{display:inline-flex;align-items:center;gap:8px;background:var(--tealbg);color:#00695C;border:2px solid #80CBC4;font-size:18px}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opt{text-align:start;background:#fff;border:3px solid var(--line);font-size:18px;padding:12px 16px;line-height:1.4}
+.opt:hover:not(:disabled){border-color:var(--pu)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:#E57373;background:var(--nobg);opacity:.7}
+.opt.show{border-color:var(--ok);border-style:dashed}
+/* sentence builder */
+.sent{margin-top:12px;background:var(--opt);border:1px solid var(--line);border-radius:20px;padding:12px 14px;display:grid;gap:12px}
+.sl{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:18px;font-weight:700}
+.sl .blank{min-width:58px;height:42px;border-radius:12px;border:3px dashed #D7C3B2;display:inline-grid;place-items:center;padding:0 10px;font-family:"IBM Plex Sans Arabic",Tajawal,sans-serif;color:var(--pu);background:#fff}
+.sl .blank.ok{border-style:solid;border-color:var(--ok);color:var(--ok)}
+.sl .blank.bad{border-style:solid;border-color:#E57373;color:var(--no)}
+.ch{display:flex;gap:8px;flex-wrap:wrap;width:100%}
+.c{background:#fff;border:2px solid var(--line);min-height:44px;padding:6px 16px;font-size:17px}
+.c.on{background:var(--pu);border-color:var(--pu);color:#fff}
+.chk{margin-top:12px}
+/* feedback */
+.fb{margin-top:14px;border-radius:18px;padding:12px 16px;font-size:18px;display:flex;gap:12px;align-items:center}
+.fb img{flex:none;width:38px;height:auto}
+.fb strong{display:block;font-size:19px}
+.fb.ok{background:var(--okbg);color:#1B5E20}
+.fb.no{background:var(--hint);color:var(--hintink)}
+.fb.show{background:var(--blbg);color:#0D47A1}
+.fb.miss{background:var(--opt);color:var(--soft);font-size:16px}
+.nav{display:flex;margin-top:14px}
+/* result */
+.res{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(16px,4vw,34px);align-items:center}
+.medal{width:100%;max-width:220px;height:auto;margin:auto;display:block}
+.big{font-size:clamp(40px,8vw,58px);color:var(--pu)}
+.res h2{font-size:clamp(23px,4.2vw,30px);margin:6px 0 8px}
+.res p{margin:0 0 6px;font-size:18px}
+h3.sec{font-size:22px;margin:24px 0 10px;color:#3E2012}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cmp section{border-radius:18px;padding:12px;border:1px solid var(--line)}
+.cmp section.s{background:var(--tealbg)}
+.cmp section.d{background:var(--pubg)}
+.cmp h4{margin:0 0 8px;font-size:18px}
+.sk{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sk li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;background:#fff;border-radius:14px;padding:10px 12px}
+.sk i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800;font-size:14px}
+.sk b{display:block;font-size:16px;line-height:1.4}
+.sk small{display:block;color:var(--soft);font-size:14px}
+.back{border-radius:18px;padding:14px 18px;margin-top:18px;background:var(--pubg);font-size:18px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.go2{background:var(--pu);color:#fff;text-decoration:none;display:inline-flex;align-items:center;border-radius:16px;min-height:48px;padding:10px 22px;font-weight:800;box-shadow:0 4px 0 var(--pudk)}
+#copied{color:var(--soft);font-size:15px;margin-top:8px}
+#copied:empty{display:none}
+@media(max-width:700px){.hero .in{grid-template-columns:minmax(0,1fr)}.stand{order:-1;padding-bottom:14px}.stand img{width:min(100px,28vw)}.stand::after{width:140px;height:26px}.bar b{font-size:13px}.how{grid-template-columns:minmax(0,1fr)}.res{grid-template-columns:minmax(0,1fr)}.medal{max-width:170px}.cmp{grid-template-columns:minmax(0,1fr)}}
+.stage{min-height:0}
+@media(max-width:520px){.stage{height:430px}.opt{font-size:17px}.sl{font-size:17px}.dots{gap:3px}.dots li{width:30px;height:30px}.stage .nm{font-size:13.5px;padding:1px 9px}}
+</style>
+</head>
+<body>
+<div class="bar"><b>تقييم الهدف التعليمي · مقارنة الأشكال الهندسية</b><button id="mute" class="mute" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path id="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span id="mutet">الصوت يعمل</span></button></div>
+
+<section id="start">
+  <div class="hero"><div class="in">
+    <div>
+      <span class="kicker">تقييم الهدف التعليمي · يحلّه كل تلميذ وحده</span>
+      <h1>اختبار <span>نواة التوازن</span></h1>
+      <div class="bubble">أنا <b>نِكس</b>! أعدنا بلّورات عالم اللهب، وبقيت <b>نواة التوازن</b>. قارن بين المجسمات في <b>ستة أسئلة</b>: ثلاثة عن <b>الشبه</b>، وثلاثة عن <b>الاختلاف</b>. كل مقارنة صحيحة تعيد بلّورة إلى النواة.</div>
+      <ul class="chips" id="chips"></ul>
+      <div class="row">
+        <button id="go" class="pri" type="button">ابدأ الاختبار</button>
+        <button id="hello" class="say" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><span>استمع إلى نِكس</span></button>
+      </div>
+    </div>
+    <div class="stand"><img src="nix.png" alt="المساعد الآلي نِكس" width="226" height="440"></div>
+  </div></div>
+  <ol class="how">
+    <li><b>دوّر وقارن</b>دوّر المجسمين بإصبعك، وعُدّ أوجههما ورؤوسهما، وابحث عن الشبه أو الاختلاف.</li>
+    <li><b>برّر بالدليل</b>اختر المقارنة الصحيحة، أو أكمل جملة المقارنة بالأعداد.</li>
+    <li><b>أكمل النواة</b>4 إجابات من 6 من أول محاولة، منها سؤال شبه وسؤال اختلاف، تكمل النواة وتمنحك شارة حارس الأكوان.</li>
+  </ol>
+  <p class="note">لا يطلب الاختبار اسمك، ولا يحفظ أي بيانات. صورة نِكس مأخوذة من نموذج «Futuristic flying animated robot – Low poly» للمصمم mshayan02 على Sketchfab، بترخيص CC BY 4.0. الصوت: ElevenLabs.</p>
+</section>
+
+<main id="quiz" hidden>
+  <div class="card">
+    <div class="top"><ol class="dots" id="dots" aria-label="بلّورات النواة: تقدّم الأسئلة"></ol><span class="kind" id="kind"></span></div>
+    <h2 class="stem" id="stem"></h2>
+    <p class="tip" id="tip"></p>
+    <button id="listen" class="listen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><span id="listent">استمع</span></button>
+    <div id="stage" class="stage" aria-label="مجسمان ثلاثيا الأبعاد: اسحب لتدويرهما"><span class="hand" id="hand"></span><span class="nm" id="nmA"></span><span class="nm" id="nmB"></span></div>
+    <div id="work"></div>
+    <div id="fb" aria-live="polite"></div>
+    <div class="nav"><button id="next" class="pri" type="button" hidden>التالي</button></div>
+  </div>
+</main>
+
+<main id="result" hidden>
+  <div class="card">
+    <div class="res">
+      <div id="medal"></div>
+      <div>
+        <div class="big" id="pts"></div>
+        <h2 id="rh"></h2>
+        <p id="rp"></p>
+      </div>
+    </div>
+    <div class="back" id="back"></div>
+    <h3 class="sec">بطاقة مقارنتي</h3>
+    <div class="cmp"><section class="s"><h4>أوجه الشبه</h4><ul class="sk" id="simL"></ul></section><section class="d"><h4>أوجه الاختلاف</h4><ul class="sk" id="difL"></ul></section></div>
+    <div class="acts">
+      <a id="ar" class="go2" href="https://mywebar.com/p/Project_0_k5ubgavb56" target="_blank" rel="noopener">ارجع إلى «انهيار الأكوان الهندسية»</a>
+      <button id="again" class="ghost" type="button">أعد الاختبار</button>
+      <button id="copy" class="ghost" type="button">انسخ النتيجة للمعلم</button>
+    </div>
+    <p id="copied"></p>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NAME = {cube:'المكعب', cuboid:'متوازي المستطيلات', cyl:'الأسطوانة', sph:'الكرة'};
+
+/* ---------- data ---------- */
+const AR = 'https://mywebar.com/p/Project_0_k5ubgavb56';
+const Q = [
+  {t:'opt', k:'sim', A:'cube', B:'cuboid', s:'ما وجه الشبه بين المكعب ومتوازي المستطيلات؟',
+   tip:'دوّر المجسمين بإصبعك، وعُدّ أوجههما ورؤوسهما.',
+   opts:['كل أوجههما مربعات.','لكليهما 6 أوجه مستوية و8 رؤوس.','لكليهما سطح منحنٍ.'], a:1,
+   ok:'صحيح! لكليهما 6 أوجه مستوية و8 رؤوس و12 حرفًا.',
+   h:'عُدّ أوجه كل مجسم ورؤوسه. وانتبه: هل كل أوجه متوازي المستطيلات مربعات؟ حاول مرة أخرى.',
+   r:'وجه الشبه: لكل من المكعب ومتوازي المستطيلات 6 أوجه مستوية و8 رؤوس.',
+   card:'المكعب ومتوازي المستطيلات: لكليهما 6 أوجه مستوية و8 رؤوس.'},
+  {t:'tap', k:'dif', A:'cube', B:'cuboid', s:'المس في متوازي المستطيلات وجهًا ليس مربعًا.',
+   tip:'أوجه المكعب كلها مربعات. دوّر متوازي المستطيلات، وابحث فيه عن وجه مستطيل.',
+   ok:'أحسنت! هذا وجه مستطيل. الاختلاف: أوجه المكعب كلها مربعات، أما متوازي المستطيلات فبعض أوجهه مستطيلات.',
+   h:'هذا الوجه مربع مثل أوجه المكعب. ابحث في متوازي المستطيلات عن وجه أطول من عرضه. حاول مرة أخرى.',
+   r:'انظر إلى الأوجه المضيئة: إنها مستطيلات. أوجه المكعب كلها مربعات، أما متوازي المستطيلات فبعض أوجهه مستطيلات.',
+   card:'المكعب ومتوازي المستطيلات: أوجه المكعب كلها مربعات، وبعض أوجه متوازي المستطيلات مستطيلات.'},
+  {t:'roll', k:'sim', A:'sph', B:'cyl', s:'اضغط «دحرج». لماذا تدحرجت الكرة والأسطوانة كلتاهما؟',
+   tip:'شاهد المجسمين على المنحدر، ثم اختر السبب المشترك.',
+   opts:['لكليهما سطح منحنٍ.','لكليهما رؤوس.','لكليهما وجهان مستويان.'], a:0,
+   ok:'صحيح! لكليهما سطح منحنٍ، لذلك يتدحرجان.',
+   h:'هل للكرة رؤوس؟ هل للكرة وجهان مستويان؟ فكّر في الجزء الذي يلمس المنحدر. حاول مرة أخرى.',
+   r:'وجه الشبه: للكرة والأسطوانة سطح منحنٍ، وعليه يتدحرجان.',
+   card:'الكرة والأسطوانة: لكليهما سطح منحنٍ يتدحرجان عليه.'},
+  {t:'opt', k:'dif', A:'cyl', B:'sph', s:'ما وجه الاختلاف بين الأسطوانة والكرة؟',
+   tip:'دوّر المجسمين، وابحث عن الأوجه المستوية في كل منهما.',
+   opts:['لا اختلاف بينهما، فكلاهما يتدحرج.','لكل منهما وجه مستوٍ واحد.','للأسطوانة وجهان مستويان، وليس للكرة أي وجه مستوٍ.'], a:2,
+   ok:'ممتاز! للأسطوانة وجهان مستويان دائريان، أما الكرة فسطحها كله منحنٍ.',
+   h:'السؤال عن الاختلاف لا عن الشبه. عُدّ الأوجه المستوية في الأسطوانة، ثم في الكرة. حاول مرة أخرى.',
+   r:'الاختلاف: للأسطوانة وجهان مستويان دائريان، وليس للكرة أي وجه مستوٍ.',
+   card:'الأسطوانة والكرة: للأسطوانة وجهان مستويان، وليس للكرة أي وجه مستوٍ.'},
+  {t:'opt', k:'sim', A:'cube', B:'cyl', s:'المكعب والأسطوانة مختلفان في الشكل. فما وجه الشبه بينهما؟',
+   tip:'دوّر المجسمين، وانظر إلى الوجه العلوي لكل منهما.',
+   opts:['لكليهما 8 رؤوس.','لكليهما أوجه مستوية.','لكليهما سطح منحنٍ.'], a:1,
+   ok:'أحسنت! لكليهما أوجه مستوية: للمكعب 6، وللأسطوانة 2.',
+   h:'هل للأسطوانة رؤوس؟ هل للمكعب سطح منحنٍ؟ ابحث عن شيء موجود في المجسمين معًا. حاول مرة أخرى.',
+   r:'وجه الشبه: لكل من المكعب والأسطوانة أوجه مستوية؛ للمكعب 6 أوجه، وللأسطوانة وجهان.',
+   card:'المكعب والأسطوانة: لكليهما أوجه مستوية.'},
+  {t:'build', k:'dif', A:'cuboid', B:'cyl', s:'أكمل جملة المقارنة بالأدلة.',
+   tip:'عُدّ رؤوس كل مجسم، ثم اختر الخاصية التي تختلف. ثم اضغط «تحقّق».',
+   rows:[{pre:'عدد رؤوس متوازي المستطيلات', opts:[0,6,8], a:8, suf:'،'}, {pre:'وعدد رؤوس الأسطوانة', opts:[0,2,8], a:0, suf:'،'}, {pre:'إذن هما مختلفان في', opts:['عدد الرؤوس','وجود الأوجه المستوية','الطول'], a:'عدد الرؤوس', suf:'.'}],
+   ok:'رائع! لمتوازي المستطيلات 8 رؤوس، وليس للأسطوانة رؤوس، إذن هما مختلفان في عدد الرؤوس.',
+   h:'عُدّ النقاط التي تلتقي عندها الأحرف في كل مجسم. وتذكّر: لكليهما أوجه مستوية. حاول مرة أخرى.',
+   r:'عدد رؤوس متوازي المستطيلات 8، وعدد رؤوس الأسطوانة صفر، فليس لها رؤوس. إذن هما مختلفان في عدد الرؤوس.',
+   card:'متوازي المستطيلات والأسطوانة: لمتوازي المستطيلات 8 رؤوس، وليس للأسطوانة رؤوس.'}
+];
+const NIX = '<img src="nix.png" alt="" width="226" height="440">';
+const KIND = {sim:'وجه شبه', dif:'وجه اختلاف'};
+
+/* ---------- state ---------- */
+let S = {v:'start', i:0, res:[], att:0, done:false, mute:false, pick:{}};
+try { S.mute = localStorage.getItem('nixMute') === '1'; } catch(e) {}
+function show(v){ for (const k of ['start','quiz','result']) $(k).hidden = k !== v; S.v = v; window.scrollTo({top:0}); }
+
+/* ---------- audio ---------- */
+let au = null, auKey = '';
+function stopAudio(){ if (au) { au.onended = au.onerror = null; au.pause(); au = null; } auKey = ''; $('listen').classList.remove('on'); $('hello').classList.remove('on'); $('listent').textContent = 'استمع'; }
+function play(k, btn){
+  stopAudio(); if (!k || (S.mute && !btn)) return;
+  try {
+    au = new Audio('audio/' + k + '.mp3'); auKey = k; au.onended = stopAudio; au.onerror = stopAudio;
+    if (btn) { btn.classList.add('on'); if (btn === $('listen')) $('listent').textContent = 'إيقاف'; }
+    const pr = au.play(); if (pr && pr.catch) pr.catch(stopAudio);
+  } catch(e) { stopAudio(); }
+}
+function toggle(k, btn){ if (au && auKey === k) stopAudio(); else play(k, btn); }
+function setMute(){ $('mute').setAttribute('aria-pressed', S.mute); $('mutet').textContent = S.mute ? 'الصوت متوقف' : 'الصوت يعمل'; $('wave').style.display = S.mute ? 'none' : ''; try { localStorage.setItem('nixMute', S.mute ? '1' : '0'); } catch(e) {} }
+
+/* ---------- 3D stage ---------- */
+const G3 = {items:[], parts:[]};
+const V3 = (x,y,z) => new THREE.Vector3(x,y,z);
+const MAT = (c, o={}) => new THREE.MeshStandardMaterial(Object.assign({color:c, roughness:.55, metalness:.05}, o));
+function initGL(){
+  if (G3.ok !== undefined) return G3.ok;
+  try {
+    if (!window.THREE) throw 0;
+    const R = new THREE.WebGLRenderer({antialias:true, alpha:true});
+    R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    $('stage').prepend(R.domElement);
+    const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(32, 1, .1, 60);
+    sc.add(new THREE.HemisphereLight(0xffffff, 0xD9C2AE, .85));
+    const dl = new THREE.DirectionalLight(0xffffff, .75); dl.position.set(-2.5, 3, 4); sc.add(dl);
+    const dl2 = new THREE.DirectionalLight(0xffffff, .3); dl2.position.set(1.5, -3, 2.5); sc.add(dl2);
+    const root = new THREE.Group(); sc.add(root);
+    Object.assign(G3, {R, sc, cam, root, rc:new THREE.Raycaster(), ok:true, yaw:-.55, pitch:.4, spin:true});
+    new ResizeObserver(fit).observe($('stage'));
+    fit(); bindStage(); loop();
+  } catch(e) {
+    G3.ok = false;
+    $('stage').innerHTML = '<div class="err">تعذّر عرض المجسمات ثلاثية الأبعاد على هذا الجهاز. افتح الاختبار في متصفح حديث مثل Chrome أو Safari.</div>';
+  }
+  return G3.ok;
+}
+function fit(){
+  const el = $('stage'), w = el.clientWidth, h = el.clientHeight; if (!w || !h || !G3.R) return;
+  G3.R.setSize(w, h, false); const a = w / h; G3.cam.aspect = a;
+  const roll = G3.mode === 'roll', port = a < 1; G3.port = port;
+  const gx = roll ? 1.55 : (G3.gap || 1.35), gy = roll ? 1.05 : 1.1;
+  if (G3.items.length === 2) { G3.items[0].position.set(port ? 0 : gx, port ? gy : 0, 0); G3.items[1].position.set(port ? 0 : -gx, port ? -gy : 0, 0); }
+  const z = port ? Math.max(5.8, (roll ? 2.25 : 2.4) / .2867, (roll ? 1.85 : 1.25) / (.2867 * a)) : Math.max(5.8, (roll ? 3.0 : 2.5) / (.2867 * a));
+  G3.cam.position.set(0, 0, z); G3.cam.lookAt(0, 0, 0); G3.cam.updateProjectionMatrix();
+}
+function rod(a, b, r, mat){ const d = b.clone().sub(a); const e = new THREE.Mesh(new THREE.CylinderGeometry(r, r, d.length(), 10), mat); e.position.copy(a.clone().add(b).multiplyScalar(.5)); e.quaternion.setFromUnitVectors(V3(0,1,0), d.normalize()); return e; }
+function makeBox(X, Y, Z, color, owner){
+  const g = new THREE.Group(), hx = X/2, hy = Y/2, hz = Z/2, faces = [];
+  const F = [[[1,0,0],Z,Y],[[-1,0,0],Z,Y],[[0,1,0],X,Z],[[0,-1,0],X,Z],[[0,0,1],X,Y],[[0,0,-1],X,Y]];
+  F.forEach(([n,a,b]) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(a, b), MAT(color, {side:THREE.DoubleSide})); const N = V3(...n);
+    m.position.set(n[0]*hx, n[1]*hy, n[2]*hz); m.lookAt(m.position.clone().add(N));
+    m.userData = {owner, sq: Math.abs(a - b) < 1e-6, base:color}; g.add(m); faces.push(m);
+  });
+  const V = []; for (const sx of [-1,1]) for (const sy of [-1,1]) for (const sz of [-1,1]) V.push(V3(sx*hx, sy*hy, sz*hz));
+  const em = MAT(0x3E2723, {roughness:.4});
+  V.forEach(p => { const v = new THREE.Mesh(new THREE.SphereGeometry(.055, 14, 10), em); v.position.copy(p); g.add(v); });
+  for (let i = 0; i < 8; i++) for (let j = i+1; j < 8; j++) { const d = V[i].clone().sub(V[j]); if ([d.x, d.y, d.z].filter(x => Math.abs(x) > 1e-6).length === 1) g.add(rod(V[i], V[j], .022, em)); }
+  return {g, faces};
+}
+function makeCyl(r, h, color, owner){
+  const g = new THREE.Group(), faces = [];
+  const side = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 56, 1, true), MAT(color, {side:THREE.DoubleSide})); side.userData = {owner, base:color}; g.add(side); faces.push(side);
+  for (const s of [1, -1]) {
+    const cap = new THREE.Mesh(new THREE.CircleGeometry(r, 56), MAT(0x90CAF9)); cap.position.y = s*h/2; cap.rotation.x = -s*Math.PI/2; cap.userData = {owner, base:0x90CAF9}; g.add(cap); faces.push(cap);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(r, .022, 8, 64), MAT(0x3E2723)); rim.position.y = s*h/2; rim.rotation.x = Math.PI/2; g.add(rim);
+  }
+  return {g, faces};
+}
+function makeSph(r, color, owner){
+  const g = new THREE.Group();
+  const m = new THREE.Mesh(new THREE.SphereGeometry(r, 48, 32), MAT(color, {roughness:.45})); m.userData = {owner, base:color}; g.add(m);
+  const band = new THREE.Mesh(new THREE.TorusGeometry(r*1.002, .025, 8, 64), MAT(0xFFFFFF, {roughness:.5})); g.add(band);
+  return {g, faces:[m], band};
+}
+function solid(kind, owner){
+  if (kind === 'cube') return makeBox(1.15, 1.15, 1.15, 0xFFA726, owner);
+  if (kind === 'cuboid') return makeBox(1.9, .95, .95, 0xAB47BC, owner);
+  if (kind === 'cyl') return makeCyl(.6, 1.3, 0x1E88E5, owner);
+  return makeSph(.7, 0xE53935, owner);
+}
+function clear(){ const R = G3.root; while (R.children.length) R.remove(R.children[0]); G3.items = []; G3.parts = []; G3.glow = null; G3.flash = null; G3.rollT = null; }
+function buildDuo(A, B){
+  clear(); G3.mode = 'duo';
+  const a = solid(A, 'A'), b = solid(B, 'B');
+  const gap = 1.35 + (A === 'cuboid' || B === 'cuboid' ? .25 : 0);
+  G3.gap = gap;   /* A on the right (reading start) or on top, B on the left or below */
+  G3.root.add(a.g, b.g); G3.items = [a.g, b.g]; G3.parts = [...a.faces, ...b.faces]; G3.A = a; G3.B = b;
+  G3.spin = !RM; G3.yaw = -.55; G3.pitch = .4; fit();
+  $('nmA').textContent = NAME[A]; $('nmB').textContent = NAME[B];
+}
+function buildRoll(){
+  clear(); G3.mode = 'roll';
+  const th = .3, T = .12, L = 2.5;
+  const lane = (x0, obj, r) => {
+    const g = new THREE.Group(); g.position.x = x0;
+    const ramp = new THREE.Mesh(new THREE.BoxGeometry(L, T, 1.3), MAT(0xF0B878)); ramp.rotation.z = th; g.add(ramp);
+    for (const z of [-.65, .65]) { const rail = new THREE.Mesh(new THREE.BoxGeometry(L, .16, .07), MAT(0xE65100)); rail.rotation.z = th; rail.position.set(-Math.sin(th)*.07, Math.cos(th)*.07, z); g.add(rail); }
+    const post = new THREE.Mesh(new THREE.BoxGeometry(.22, L*Math.sin(th) + .1, 1.2), MAT(0xC98B55)); post.position.set(L/2*Math.cos(th) - .14, -.06, 0); g.add(post);
+    const w = new THREE.Group(); w.add(obj); g.add(w);
+    return {g, w, m:obj, r};
+  };
+  const sp = makeSph(.36, 0xE53935); sp.band.rotation.y = Math.PI/2;
+  const cy = makeCyl(.32, .9, 0x1E88E5); cy.g.rotation.x = Math.PI/2;
+  for (let k = 0; k < 3; k++) { const ln = new THREE.Mesh(new THREE.BoxGeometry(.05, .9, .05), MAT(0xFFFFFF)); const an = k*2*Math.PI/3; ln.position.set(Math.cos(an)*.32, 0, Math.sin(an)*.32); cy.g.add(ln); }
+  const A = lane(0, sp.g, .36), B = lane(0, cy.g, .32);
+  G3.root.add(A.g, B.g); G3.items = [A.g, B.g]; G3.rollers = [A, B]; G3.th = th; G3.T = T; G3.L = L;
+  placeRoll(0); G3.spin = false; G3.yaw = -.3; G3.pitch = .46; fit();
+  $('nmA').textContent = NAME.sph; $('nmB').textContent = NAME.cyl;
+}
+function placeRoll(t){
+  const th = G3.th, s0 = G3.L/2 - .45, s1 = -G3.L/2 + .4, s = s0 + (s1 - s0) * t, n = V3(-Math.sin(th), Math.cos(th), 0);
+  for (const o of G3.rollers) {
+    const p = V3(s*Math.cos(th), s*Math.sin(th), 0).add(n.clone().multiplyScalar(o.r + G3.T/2));
+    o.w.position.set(p.x, p.y, 0);
+    o.w.rotation.z = (s0 - s) / o.r;
+  }
+}
+function bindStage(){
+  const el = $('stage'); let down = null, moved = false;
+  el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') G3.spin = false; });
+  el.addEventListener('pointerdown', e => { G3.spin = false; down = {x:e.clientX, y:e.clientY, yaw:G3.yaw, pitch:G3.pitch}; moved = false; try { el.setPointerCapture(e.pointerId); } catch(_) {} });
+  el.addEventListener('pointermove', e => {
+    if (!down) return; const dx = e.clientX - down.x, dy = e.clientY - down.y;
+    if (!moved && Math.hypot(dx, dy) > 7) moved = true;
+    if (moved) { G3.yaw = down.yaw + dx * .011; G3.pitch = Math.max(-1.1, Math.min(1.1, down.pitch + dy * .011)); if (G3.mode === 'roll') { G3.yaw = Math.max(-1.1, Math.min(.5, G3.yaw)); G3.pitch = Math.max(0, Math.min(.9, G3.pitch)); } }
+  });
+  el.addEventListener('pointerup', e => { if (down && !moved) tap3d(e); down = null; });
+  el.addEventListener('pointercancel', () => { down = null; });
+}
+function orient(){ for (const g of G3.items) g.rotation.set(G3.pitch, G3.yaw, 0, 'XYZ'); }
+function pick(e){
+  const r = $('stage').getBoundingClientRect();
+  const m = new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  orient(); G3.root.updateMatrixWorld(true); G3.cam.updateMatrixWorld(true);
+  G3.rc.setFromCamera(m, G3.cam);
+  const hits = G3.rc.intersectObjects(G3.parts, false); return hits.length ? hits[0].object : null;
+}
+function paint(o, c, em){ o.material.color.setHex(c); o.material.emissive.setHex(em || 0); }
+const tmpV = new THREE.Vector3();
+function loop(){
+  requestAnimationFrame(loop);
+  if (S.v !== 'quiz' || !G3.R) return;
+  if (G3.spin) G3.yaw += .004;
+  orient();
+  if (G3.rollT !== null && G3.rollT !== undefined) {
+    const t = Math.min(1, (performance.now() - G3.rollStart) / 1900); const e = t * t * (1.6 - .6 * t);
+    placeRoll(Math.min(1, e)); if (t >= 1) { G3.rollT = null; $('rollb').disabled = false; $('rollt').textContent = 'دحرج مرة أخرى'; }
+  }
+  if (G3.glow) { const k = .5 + .5 * Math.sin(performance.now() / 1000 * 4); for (const g of G3.glow) g.material.emissive.setRGB(.04*k, .3*k, .06*k); }
+  G3.R.render(G3.sc, G3.cam);
+  if (G3.items.length === 2) {
+    const W = $('stage').clientWidth, H = $('stage').clientHeight;
+    [['nmA', G3.items[0]], ['nmB', G3.items[1]]].forEach(([id, g]) => {
+      if (!g) return; tmpV.copy(g.position); if (G3.port) { tmpV.y -= G3.mode === 'roll' ? .62 : 1.0; }
+      tmpV.project(G3.cam); const el = $(id); el.style.left = ((tmpV.x + 1) / 2 * W) + 'px';
+      if (G3.port) { el.style.top = ((1 - tmpV.y) / 2 * H - 14) + 'px'; el.style.bottom = 'auto'; } else { el.style.top = 'auto'; el.style.bottom = '10px'; }
+    });
+  }
+}
+function roll(){
+  if (!G3.ok) return; placeRoll(0); G3.rollStart = performance.now(); G3.rollT = 0; $('rollb').disabled = true;
+  if (RM) { G3.rollT = null; placeRoll(1); $('rollb').disabled = false; $('rollt').textContent = 'دحرج مرة أخرى'; }
+}
+
+/* ---------- quiz flow ---------- */
+function dots(){
+  $('dots').innerHTML = Q.map((q, i) => {
+    const r = S.res[i], c = i === S.i && S.v === 'quiz' && r === undefined ? 'now' : r === 1 ? 'd1' : r === .5 ? 'd2' : r === 0 ? 'd0' : '';
+    return '<li class="'+c+'" aria-label="السؤال '+(i+1)+'">'+(i+1)+'</li>';
+  }).join('');
+}
+function fb(kind, title, text){ $('fb').innerHTML = kind ? '<div class="fb '+kind+'">'+NIX+'<div>'+(title ? '<strong>'+esc(title)+'</strong>' : '')+esc(text)+'</div></div>' : ''; }
+function seeFb(){ const el = $('next').hidden ? $('fb') : $('next'); if (el && el.getBoundingClientRect().bottom > innerHeight) el.scrollIntoView({block:'end', behavior: RM ? 'auto' : 'smooth'}); }
+const optsHTML = list => '<div class="opts">' + list.map((t, i) => '<button class="opt" type="button" data-d="'+i+'">'+esc(t)+'</button>').join('') + '</div>';
+function renderQ(){
+  const q = Q[S.i]; S.att = 0; S.done = false; S.pick = {};
+  dots(); $('kind').className = 'kind ' + q.k; $('kind').textContent = KIND[q.k];
+  $('stem').textContent = q.s; $('tip').textContent = q.tip;
+  fb(); $('next').hidden = true; $('work').innerHTML = '';
+  $('hand').textContent = q.t === 'tap' ? 'اسحب للتدوير · المس الوجه' : q.t === 'roll' ? 'منحدران متساويان' : 'اسحب لتدوير المجسمين';
+  if (initGL()) { q.t === 'roll' ? buildRoll() : buildDuo(q.A, q.B); }
+  if (q.t === 'opt') $('work').innerHTML = optsHTML(q.opts);
+  if (q.t === 'roll') $('work').innerHTML = '<div class="roll"><button id="rollb" class="rollb" type="button"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 8 8"/><path d="m17 9 3 3 3-3"/></svg><span id="rollt">دحرج</span></button></div>' + optsHTML(q.opts);
+  if (q.t === 'build') renderBuild(q);
+  if (q.t === 'tap' && G3.ok === false) { $('work').innerHTML = optsHTML(['أوجه المكعب كلها مربعات، وبعض أوجه متوازي المستطيلات مستطيلات.','للمكعب 8 أوجه، ولمتوازي المستطيلات 6 أوجه.','للمكعب سطح منحنٍ.']); q.a = 0; q.t = 'opt'; }
+  if (S.mute) stopAudio(); else play('q' + (S.i + 1), $('listen'));
+}
+function finish(score, kind){
+  S.res[S.i] = score; S.done = true; dots();
+  const q = Q[S.i], k = S.i + 1;
+  if (kind === 'ok') { fb('ok', 'إجابة صحيحة', q.ok); play('ok' + k); }
+  else { fb('show', 'انظر إلى الإجابة الصحيحة', q.r); play('r' + k); }
+  $('next').hidden = false; $('next').textContent = S.i === Q.length - 1 ? 'اعرض نتيجتي' : 'التالي';
+  $('next').focus({preventScroll:true}); seeFb();
+}
+function wrong(){
+  if (S.att === 0) { S.att = 1; fb('no', 'حاول مرة أخرى', Q[S.i].h); play('h' + (S.i + 1)); seeFb(); return false; }
+  return true;
+}
+function lock(sel){ document.querySelectorAll(sel).forEach(b => b.disabled = true); }
+function chooseOpt(b){
+  const q = Q[S.i]; if (S.done) return; const v = +b.dataset.d;
+  if (v === q.a) { b.classList.add('right'); lock('.opt'); finish(S.att ? .5 : 1, 'ok'); return; }
+  b.classList.add('wrong'); b.disabled = true;
+  if (wrong()) { lock('.opt'); document.querySelector('.opt[data-d="'+q.a+'"]').classList.add('show'); finish(0, 'show'); }
+}
+/* tap a rectangular face of the cuboid */
+function tap3d(e){
+  const q = Q[S.i]; if (S.done || q.t !== 'tap') return;
+  const o = pick(e);
+  if (!o) { fb('miss', '', 'المس متوازي المستطيلات نفسه، لا المكان حوله.'); return; }
+  if (o.userData.owner === 'A') { fb('miss', '', 'هذا هو المكعب، وكل أوجهه مربعات. المس وجهًا في متوازي المستطيلات.'); return; }
+  if (G3.flash) { paint(G3.flash, G3.flash.userData.base); G3.flash = null; }
+  if (!o.userData.sq) { paint(o, 0x43A047, 0x0B3D12); G3.spin = false; finish(S.att ? .5 : 1, 'ok'); return; }
+  paint(o, 0xE53935, 0x3A0000); G3.flash = o;
+  setTimeout(() => { if (G3.flash === o) { paint(o, o.userData.base); G3.flash = null; } }, 1100);
+  if (wrong()) { if (G3.flash) { paint(G3.flash, G3.flash.userData.base); G3.flash = null; } const rects = G3.B.faces.filter(f => !f.userData.sq); rects.forEach(f => paint(f, 0x66BB6A)); G3.glow = rects; G3.spin = !RM; finish(0, 'show'); }
+}
+/* sentence builder */
+function renderBuild(q){
+  $('work').innerHTML = '<div class="sent">' + q.rows.map((r, i) => '<div class="sl"><span>'+esc(r.pre)+'</span><span class="blank" id="bl'+i+'">؟</span><span>'+esc(r.suf)+'</span><div class="ch" role="group" aria-label="اختر لملء الفراغ '+(i+1)+'">' + r.opts.map(v => '<button class="c" type="button" data-r="'+i+'" data-v="'+esc(v)+'">'+esc(v)+'</button>').join('') + '</div></div>').join('') + '</div><button id="chk" class="pri chk" type="button" disabled>تحقّق</button>';
+  $('chk').addEventListener('click', checkBuild);
+}
+function chooseChip(b){
+  if (S.done) return; const i = +b.dataset.r;
+  document.querySelectorAll('.c[data-r="'+i+'"]').forEach(x => x.classList.toggle('on', x === b));
+  S.pick[i] = b.dataset.v; const bl = $('bl'+i); bl.textContent = b.dataset.v; bl.classList.remove('bad', 'ok');
+  $('chk').disabled = Object.keys(S.pick).length < Q[S.i].rows.length;
+}
+function checkBuild(){
+  const q = Q[S.i]; if (S.done) return;
+  const bad = q.rows.map((r, i) => String(r.a) !== String(S.pick[i]));
+  q.rows.forEach((r, i) => $('bl'+i).classList.add(bad[i] ? 'bad' : 'ok'));
+  if (!bad.some(Boolean)) { lock('.c'); $('chk').hidden = true; finish(S.att ? .5 : 1, 'ok'); return; }
+  if (wrong()) {
+    q.rows.forEach((r, i) => { const bl = $('bl'+i); bl.textContent = r.a; bl.classList.remove('bad'); bl.classList.add('ok'); });
+    lock('.c'); $('chk').hidden = true; finish(0, 'show');
+  }
+}
+function next(){ if (!S.done) return; stopAudio(); G3.glow = null; if (S.i < Q.length - 1) { S.i++; renderQ(); } else result(); }
+
+/* ---------- result ---------- */
+function sealPts(cx, cy, r1, r2, n){ const p = []; for (let i = 0; i < n*2; i++) { const r = i % 2 ? r2 : r1, a = Math.PI*i/n - Math.PI/2; p.push((cx + r*Math.cos(a)).toFixed(1) + ',' + (cy + r*Math.sin(a)).toFixed(1)); } return p.join(' '); }
+const gem = (cx, cy, s, f, d) => '<polygon points="'+cx+','+(cy-s)+' '+(cx+s*.62)+','+cy+' '+cx+','+(cy+s)+' '+(cx-s*.62)+','+cy+'" fill="'+f+'" stroke="#3E2723" stroke-width="2.5" stroke-linejoin="round"/><polygon points="'+cx+','+(cy-s)+' '+(cx+s*.62)+','+cy+' '+cx+','+(cy+s)+'" fill="'+d+'" opacity=".55"/>';
+const BADGE = '<svg class="medal" viewBox="0 0 220 250" role="img" aria-label="شارة حارس الأكوان"><defs><radialGradient id="cg" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#FFF8E1"/><stop offset=".45" stop-color="#FFD54F"/><stop offset="1" stop-color="#FF8F00"/></radialGradient></defs><path d="M72 196 L56 246 L78 236 L90 254 L104 204Z" fill="#E65100"/><path d="M148 196 L164 246 L142 236 L130 254 L116 204Z" fill="#BF360C"/>'
+  + '<polygon points="'+sealPts(110,130,94,84,22)+'" fill="#FFB300" stroke="#C17900" stroke-width="3" stroke-linejoin="round"/><circle cx="110" cy="130" r="74" fill="#E65100"/><circle cx="110" cy="130" r="62" fill="#FFF8E1"/>'
+  + '<circle cx="110" cy="130" r="30" fill="url(#cg)" stroke="#E65100" stroke-width="3"/>'
+  + gem(110, 86, 14, '#FF7043', '#BF360C') + gem(154, 130, 14, '#26A69A', '#00695C') + gem(110, 174, 14, '#AB47BC', '#6A1B9A') + gem(66, 130, 14, '#42A5F5', '#1565C0') + '</svg>';
+const TRY = '<svg class="medal" viewBox="0 0 220 250" role="img" aria-label="النواة لم تكتمل بعد"><polygon points="'+sealPts(110,130,94,84,22)+'" fill="#F3ECE6" stroke="#D7C3B2" stroke-width="3" stroke-dasharray="10 8" stroke-linejoin="round"/><circle cx="110" cy="130" r="62" fill="#FFFBF7" stroke="#D7C3B2" stroke-width="3"/><circle cx="110" cy="130" r="30" fill="#EFE6DE" stroke="#BDB2A8" stroke-width="3" stroke-dasharray="7 6"/><g opacity=".45">' + gem(110, 86, 14, '#BDB2A8', '#8D8178') + gem(154, 130, 14, '#BDB2A8', '#8D8178') + '</g></svg>';
+function result(){
+  stopAudio(); dots();
+  const first = S.res.filter(r => r === 1).length;
+  const sim1 = Q.some((q, i) => q.k === 'sim' && S.res[i] === 1), dif1 = Q.some((q, i) => q.k === 'dif' && S.res[i] === 1);
+  const pass = first >= 4 && sim1 && dif1;
+  $('medal').innerHTML = pass ? BADGE : TRY;
+  $('pts').textContent = first + ' من 6';
+  $('rh').textContent = pass ? 'اكتملت نواة التوازن! أنت حارس الأكوان' : 'أحسنتَ المحاولة! النواة تحتاج إلى بلّورات أخرى';
+  let why = 'أجبتَ إجابة صحيحة من أول محاولة عن ' + first + ' من 6 أسئلة. يتحقق الهدف بـ 4 من 6، منها سؤال شبه وسؤال اختلاف.';
+  if (!pass && first >= 4) why += sim1 ? ' تحتاج إلى سؤال اختلاف واحد على الأقل من أول محاولة.' : ' تحتاج إلى سؤال شبه واحد على الأقل من أول محاولة.';
+  $('rp').textContent = why;
+  const needS = Q.some((q, i) => q.k === 'sim' && S.res[i] !== 1), needD = Q.some((q, i) => q.k === 'dif' && S.res[i] !== 1);
+  $('back').innerHTML = pass ? 'تحقق الهدف التعليمي. <b>اعرض بطاقة مقارنتك على معلمك</b>، واقرأ له وجه شبه ووجه اختلاف.'
+    : 'ارجع إلى عالم «عرش اللهب» في «انهيار الأكوان الهندسية»، وقارن المجسمات مرة أخرى' + (needS && !needD ? '، وركّز على أوجه الشبه' : needD && !needS ? '، وركّز على أوجه الاختلاف' : '') + '، ثم <b>أعد الاختبار</b>.';
+  $('ar').hidden = pass;
+  const li = (q, i) => { const r = S.res[i], c = r === 1 ? 'var(--ok)' : r === .5 ? 'var(--gold)' : '#BDB2A8';
+    const m = r === 1 ? 'صحيحة من أول محاولة' : r === .5 ? 'صحيحة بعد التلميح' : 'راجعها مع معلمك';
+    return '<li><i style="background:'+c+'">'+(r === 1 ? '✓' : r === .5 ? '!' : '✗')+'</i><div><b>'+esc(q.card)+'</b><small>'+m+'</small></div></li>'; };
+  $('simL').innerHTML = Q.map((q, i) => q.k === 'sim' ? li(q, i) : '').join('');
+  $('difL').innerHTML = Q.map((q, i) => q.k === 'dif' ? li(q, i) : '').join('');
+  $('copied').textContent = ''; S.pass = pass; S.first = first;
+  show('result'); play(pass ? 'pass' : 'fail');
+}
+
+/* ---------- boot ---------- */
+function begin(){ stopAudio(); S.i = 0; S.res = []; show('quiz'); renderQ(); }
+function start(saved){
+  if (saved && saved.v) { S.v = saved.v; S.i = saved.i | 0; S.res = Array.isArray(saved.res) ? saved.res : []; }
+  $('chips').innerHTML = Q.map((q, i) => '<li><i style="background:'+(q.k === 'sim' ? 'var(--teal)' : 'var(--pu)')+'">'+(i+1)+'</i>'+esc(KIND[q.k]+': '+NAME[q.A]+' و'+NAME[q.B])+'</li>').join('');
+  setMute();
+  $('mute').addEventListener('click', () => { S.mute = !S.mute; setMute(); if (S.mute) stopAudio(); });
+  $('hello').addEventListener('click', () => toggle('intro', $('hello')));
+  $('go').addEventListener('click', begin);
+  $('again').addEventListener('click', begin);
+  $('listen').addEventListener('click', () => toggle('q' + (S.i + 1), $('listen')));
+  $('work').addEventListener('click', e => {
+    const o = e.target.closest('.opt'); if (o && !o.disabled) return chooseOpt(o);
+    const c = e.target.closest('.c'); if (c && !c.disabled) return chooseChip(c);
+    const r = e.target.closest('#rollb'); if (r && !r.disabled) return roll();
+  });
+  $('next').addEventListener('click', next);
+  $('copy').addEventListener('click', async () => {
+    const t = 'تقييم الهدف التعليمي (نواة التوازن): ' + S.first + ' من 6 – ' + (S.pass ? 'تحقق الهدف' : 'يحتاج إلى مراجعة');
+    try { await navigator.clipboard.writeText(t); $('copied').textContent = 'تم النسخ: ' + t; }
+    catch(e) { $('copied').textContent = t; }
+  });
+  window.claude?.hot?.snapshot?.(() => ({v:S.v, i:S.i, res:S.res}));
+  if (S.v === 'quiz') { S.res = S.res.slice(0, S.i); show('quiz'); renderQ(); }
+  else if (S.v === 'result' && S.res.length === Q.length) result();
+  else show('start');
+  window.__S = S; window.__G3 = G3; window.__Q = Q;
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
