@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خطة الدرس – مقارنة الأشكال الهندسية</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@600;700&family=Tajawal:wght@400;500;700&display=swap');
+:root{--pr:#1565C0;--sc:#E65100;--bg:#F4F7FB;--ink:#1F2A37;--mut:#5B6675}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,system-ui,sans-serif;line-height:1.7}
+header{background:#fff;border-top:6px solid var(--pr);box-shadow:0 2px 10px rgba(20,40,80,.06)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+.top{padding:26px 0 18px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+h1{font-family:'IBM Plex Sans Arabic',Tajawal,sans-serif;font-size:clamp(24px,4vw,34px);margin:0;color:var(--pr)}
+.sub{margin:4px 0 0;color:var(--mut);font-size:16px}
+.btn{border:0;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:8px;background:var(--sc);color:#fff;text-decoration:none;font-weight:700;padding:11px 20px;border-radius:12px;font-size:16px}
+.btn[hidden]{display:none}
+.btn:focus-visible,.pill:focus-visible,a:focus-visible{outline:3px solid #90CAF9;outline-offset:2px}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:0 0 16px}
+.pill{background:#E3F2FD;color:var(--pr);text-decoration:none;font-weight:700;padding:7px 16px;border-radius:999px;font-size:15px}
+.card{background:#fff;border-radius:16px;box-shadow:0 4px 18px rgba(20,40,80,.07);border-top:5px solid var(--sc);padding:20px 22px;margin:24px 0}
+.card h2{font-family:'IBM Plex Sans Arabic',Tajawal,sans-serif;margin:0 0 12px;font-size:21px;color:var(--sc)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid .lk:first-child{grid-column:1/-1}
+@media (max-width:560px){.grid{grid-template-columns:1fr}}
+.lk{display:block;border:1.5px solid #E1E8F0;border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.lk b{display:block;color:var(--pr);font-size:15px}
+.lk span{font-size:14px;color:var(--mut)}
+.lk:hover{border-color:var(--pr);background:#F7FBFF}
+.pg{background:#fff;border-radius:12px;box-shadow:0 4px 18px rgba(20,40,80,.08);margin:0 0 22px;overflow:hidden}
+.pg img{display:block;width:100%;height:auto;aspect-ratio:1600/1131;background:#fff}
+.pg figcaption{text-align:center;font-size:14px;color:var(--mut);padding:6px 0 8px;border-top:1px solid #EEF2F6}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:10px 0 36px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>خطة الدرس: مقارنة الأشكال الهندسية</h1>
+        <p class="sub">رياضيات الصف الثاني الابتدائي · الدرس ٧-٦ · وفق نظام التدريس الذكي (ITS)</p>
+      </div>
+      <a class="btn" href="lesson-plan.pdf" download="خطة الدرس - مقارنة الأشكال الهندسية.pdf">⬇ تنزيل الخطة (PDF)</a>
+    </div>
+    <nav aria-label="أقسام الصفحة">
+      <a class="pill" href="../">الصفحة الرئيسة</a>
+      <a class="pill" href="#links">روابط الأنشطة والتقييمات</a>
+      <a class="pill" href="#plan">صفحات الخطة</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" id="links">
+    <h2>روابط الأنشطة والتقييمات الواردة في الخطة</h2>
+    <div class="grid">
+      <a class="lk" href="../diagnostic/" target="_blank" rel="noopener"><b>الاختبار التشخيصي</b><span>20 سؤالًا يوجّه التلميذ إلى مساره</span></a>
+      <a class="lk" href="https://mywebar.com/p/Project_0_k5ubgavb569772" target="_blank" rel="noopener"><b>المسار الأول: أكاديمية نِكس</b><span>الواقع المعزز عبر الويب (MyWebAR)</span></a>
+      <a class="lk" href="../path1-test/" target="_blank" rel="noopener"><b>تقييم المسار الأول</b><span>اختبار شارة الأكاديمية</span></a>
+      <a class="lk" href="../path2/" target="_blank" rel="noopener"><b>المسار الثاني: مصنع نِكس للتدريب</b><span>لعبة ويب ثلاثية الأبعاد لتلميذين</span></a>
+      <a class="lk" href="../path2-test/" target="_blank" rel="noopener"><b>تقييم المسار الثاني</b><span>اختبار شهادة مهندس المصنع</span></a>
+      <a class="lk" href="../path3/" target="_blank" rel="noopener"><b>المسار الثالث: الهروب من هرم نِكس</b><span>غرفة هروب افتراضية بزاوية 360 درجة</span></a>
+      <a class="lk" href="../path3-test/" target="_blank" rel="noopener"><b>تقييم المسار الثالث</b><span>اختبار ختم مستكشف الأهرام</span></a>
+      <a class="lk" href="https://mywebar.com/p/Project_0_k5ubgavb56" target="_blank" rel="noopener"><b>نشاط الهدف: انهيار الأكوان الهندسية</b><span>الواقع المعزز عبر الويب (MyWebAR)</span></a>
+      <a class="lk" href="../goal-test/" target="_blank" rel="noopener"><b>تقييم الهدف</b><span>اختبار نواة التوازن</span></a>
+    </div>
+  </section>
+
+  <section id="plan" aria-label="صفحات الخطة">
+    <figure class="pg"><img src="pages/p1.jpg" alt="صفحة 1 من خطة الدرس" width="1600" height="1131" loading="eager"><figcaption>صفحة 1 من 23</figcaption></figure>
+    <figure class="pg"><img src="pages/p2.jpg" alt="صفحة 2 من خطة الدرس" width="1600" height="1131" loading="eager"><figcaption>صفحة 2 من 23</figcaption></figure>
+    <figure class="pg"><img src="pages/p3.jpg" alt="صفحة 3 من خطة الدرس" width="1600" height="1131" loading="lazy"><figcaption>صفحة 3 من 23</figcaption></figure>
+    <figure class="pg"><img src="pages/p4.jpg" alt="صفحة 4 من خطة الدرس" width="1600" height="1131" loading="lazy"><figcaption>صفحة 4 من 23</figcaption></figure>
+    <figure class="pg"><img src="pages/p5.jpg" alt="صفحة 5 من خطة الدرس" width="1600" height="1131" loading="lazy"><figcaption>صفحة 5 من 23</figcaption></figure>
+    <figure class="pg"><img src="pages/p6.jpg" alt="صفحة 6 من خطة الدرس" width="1600" height="1131" loading="lazy"><figcaption>صفحة 6 من 23</figcaption></figure>
+    <figure class="pg"><img src="pages/p7.jpg" alt="صفحة 7 من خطة الدرس" width="1600" height="1131" loading="lazy"><figcaption>صفحة 7 من 23</figcaption></figure>
+    <figure class="pg"><img src="pages/p8.jpg" alt="صفحة 8 من خطة الدرس" width="1600" height="1131" loading="lazy"><figcaption>صفحة 8 من 23</figcaption></figure>
+    <figure class="pg"><img src="pages/p9.jpg" alt="صفحة 9 من خطة الدرس" width="1600" height="1131" loading="lazy"><figcaption>صفحة 9 من 23</figcaption></figure>
+    <figure class="pg"><img src="pages/p10.jpg" alt="صفحة 10 من خطة الدرس" width="1600" height="1131" loading="lazy"><figcaption>صفحة 10 من 23</figcaption></figure>
+    <figure class="pg"><img src="pages/p11.jpg" alt="صفحة 11 من خطة الدرس" width="1600" height="1131" loading="lazy"><figcaption>صفحة 11 من 23</figcaption></figure>
+    <figure class="pg"><img src="pages/p12.jpg" alt="صفحة 12 من خطة الدرس" width="1600" height="1131" loading="lazy"><figcaption>صفحة 12 من 23</figcaption></figure>
+    <figure class="pg"><img src="pages/p13.jpg" alt="صفحة 13 من خطة الدرس" width="1600" height="1131" loading="lazy"><figcaption>صفحة 13 من 23</figcaption></figure>
+    <figure class="pg"><img src="pages/p14.jpg" alt="صفحة 14 من خطة الدرس" width="1600" height="1131" loading="lazy"><figcaption>صفحة 14 من 23</figcaption></figure>
+    <figure class="pg"><img src="pages/p15.jpg" alt="صفحة 15 من خطة الدرس" width="1600" height="1131" loading="lazy"><figcaption>صفحة 15 من 23</figcaption></figure>
+    <figure class="pg"><img src="pages/p16.jpg" alt="صفحة 16 من خطة الدرس" width="1600" height="1131" loading="lazy"><figcaption>صفحة 16 من 23</figcaption></figure>
+    <figure class="pg"><img src="pages/p17.jpg" alt="صفحة 17 من خطة الدرس" width="1600" height="1131" loading="lazy"><figcaption>صفحة 17 من 23</figcaption></figure>
+    <figure class="pg"><img src="pages/p18.jpg" alt="صفحة 18 من خطة الدرس" width="1600" height="1131" loading="lazy"><figcaption>صفحة 18 من 23</figcaption></figure>
+    <figure class="pg"><img src="pages/p19.jpg" alt="صفحة 19 من خطة الدرس" width="1600" height="1131" loading="lazy"><figcaption>صفحة 19 من 23</figcaption></figure>
+    <figure class="pg"><img src="pages/p20.jpg" alt="صفحة 20 من خطة الدرس" width="1600" height="1131" loading="lazy"><figcaption>صفحة 20 من 23</figcaption></figure>
+    <figure class="pg"><img src="pages/p21.jpg" alt="صفحة 21 من خطة الدرس" width="1600" height="1131" loading="lazy"><figcaption>صفحة 21 من 23</figcaption></figure>
+    <figure class="pg"><img src="pages/p22.jpg" alt="صفحة 22 من خطة الدرس" width="1600" height="1131" loading="lazy"><figcaption>صفحة 22 من 23</figcaption></figure>
+    <figure class="pg"><img src="pages/p23.jpg" alt="صفحة 23 من خطة الدرس" width="1600" height="1131" loading="lazy"><figcaption>صفحة 23 من 23</figcaption></figure>
+  </section>
+</main>
+<footer>خطة الدرس · مقارنة الأشكال الهندسية · الصف الثاني الابتدائي</footer>
+
+</body>
+</html>
