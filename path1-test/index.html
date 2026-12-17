@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار شارة الأكاديمية</title>
+<meta name="claude:search" content="تقييم المسار الأول لدرس مقارنة الأشكال الهندسية للصف الثاني: خمسة أسئلة بصوت المساعد الآلي نِكس عن المجسمات وأشكال أوجهها والوجه والحرف والرأس. في سؤالين يختار التلميذ صورة، وفي ثلاثة يلمس الجزء المطلوب على مكعب أو متوازي مستطيلات ثلاثي الأبعاد يدور. تلميح بعد الخطأ الأول، وشرح بعد الثاني، ثم نتيجة من 5 وشارة خبير المجسمات عند الإتقان. يشبه اختبارات الويب التفاعلية ونظم التدريس الذكي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F2F6FB,#0B1626);--card:light-dark(#FFFFFF,#13233A);--ink:light-dark(#1C2B39,#E8EEF6);--soft:light-dark(#566676,#A9B8C8);--line:light-dark(#D6E2F0,#29405E);--blue:#1565C0;--deep:light-dark(#0D47A1,#90CAF9);--band:#0D47A1;--orange:#F57C00;--gold:#FFB300;--ok:#2E7D32;--okbg:light-dark(#E8F5E9,#12321A);--no:#C62828;--nobg:light-dark(#FFEBEE,#3A1518);--hint:light-dark(#FFF4E0,#3A2A10);--hintink:light-dark(#8A4B00,#FFCC80);--opt:light-dark(#F5F9FF,#182C47);--stage:light-dark(#EAF3FC,#0F2036)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Tajawal,"Segoe UI",Tahoma,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"IBM Plex Sans Arabic",Tajawal,Tahoma,Arial,sans-serif;line-height:1.1;margin:0}
+button{font:inherit;font-weight:800;cursor:pointer;border:0;border-radius:16px;min-height:48px;padding:10px 24px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+a{color:inherit}
+[hidden]{display:none!important}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(16px,4vw);background:var(--band);color:#fff}
+.bar b{font-size:15px;opacity:.92;font-weight:700}
+.mute{white-space:nowrap;flex:none;background:rgba(255,255,255,.14);color:#fff;min-height:40px;padding:6px 14px;font-size:15px;display:inline-flex;gap:8px;align-items:center}
+.mute svg{width:20px;height:20px}
+/* start */
+.hero{background:radial-gradient(circle at 78% 70%,#1E88E5 0,transparent 42%),linear-gradient(180deg,#0D47A1,#0A3A86);color:#fff;padding:clamp(20px,4vw,44px) max(16px,5vw) clamp(26px,4vw,48px)}
+.hero .in{max-width:1000px;margin:auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(32px,6vw,52px);line-height:1.05}
+.hero .sub{margin:10px 0 18px;font-size:18px;opacity:.9}
+.bubble{background:#fff;color:#1C2B39;border-radius:20px;padding:14px 18px;font-size:18px;position:relative;max-width:34em}
+.bubble strong{color:var(--blue)}
+.wins{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px;padding:0;list-style:none}
+.wins li{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-radius:999px;padding:5px 14px 5px 6px;font-weight:700;font-size:15px}
+.wins svg{width:34px;height:34px;background:#fff;border-radius:50%;padding:3px}
+.wins .next{background:var(--gold);color:#3A2600}
+.wins .next svg{background:#fff7df}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.go{background:var(--orange);color:#fff;font-size:21px;padding:12px 34px}
+.go:hover{filter:brightness(1.07)}
+.say{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);color:#fff;min-height:48px;padding:8px 18px}
+.say svg,.listen svg{width:22px;height:22px;flex:none}
+.say.on,.listen.on{background:var(--gold);color:#3A2600}
+.stand{position:relative;display:grid;place-items:center;padding-bottom:26px}
+.stand img{width:min(210px,52vw);height:auto;position:relative;z-index:1;filter:drop-shadow(0 18px 18px rgba(0,0,0,.25))}
+.stand::after{content:"";position:absolute;bottom:4px;width:min(260px,64vw);height:44px;border-radius:50%;background:radial-gradient(ellipse at center,#80DEEA 0,#26C6DA 38%,rgba(38,198,218,.12) 70%,transparent 72%)}
+@media (prefers-reduced-motion:no-preference){.stand img{animation:hover 3.6s ease-in-out infinite}}
+@keyframes hover{50%{transform:translateY(-10px)}}
+.how{max-width:1000px;margin:auto;padding:22px max(16px,5vw) 40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;counter-reset:s}
+.how li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;counter-increment:s;font-size:16px}
+.how li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;margin-bottom:8px}
+.how b{display:block;font-size:18px;margin-bottom:2px}
+.note{color:var(--soft);font-size:14px;max-width:1000px;margin:-24px auto 32px;padding:0 max(16px,5vw)}
+/* quiz */
+main{max-width:860px;margin:auto;padding:18px max(16px,4vw) 48px}
+.card{background:var(--card);border-radius:24px;padding:clamp(16px,3.5vw,30px);box-shadow:0 6px 24px rgba(13,71,161,.10);border:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.dots{display:flex;gap:8px;list-style:none;margin:0;padding:0}
+.dots li{width:30px;height:30px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-size:14px;font-weight:800;color:var(--soft)}
+.dots li.now{background:var(--blue);color:#fff;box-shadow:0 0 0 4px light-dark(#BBDEFB,#1E3A5F)}
+.dots li.d1{background:var(--ok);color:#fff}.dots li.d2{background:var(--orange);color:#fff}.dots li.d0{background:var(--no);color:#fff}
+.skill{color:var(--soft);font-weight:700;font-size:15px}
+.stem{font-size:clamp(24px,4.4vw,32px);margin:14px 0 6px;color:var(--ink)}
+.tip{margin:0 0 12px;color:var(--soft);font-size:16px}
+.listen{display:inline-flex;align-items:center;gap:8px;background:var(--opt);color:var(--deep);border:1px solid var(--line);min-height:44px;padding:6px 16px;font-size:16px}
+.pic{display:flex;justify-content:center;margin:4px 0 12px}
+.pic svg{width:min(250px,66%);height:auto;background:light-dark(#F7FAFE,#0F1F33);border-radius:20px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{display:flex;align-items:center;gap:12px;text-align:right;background:var(--opt);color:var(--ink);border:2px solid var(--line);font-size:21px;padding:10px 14px;min-height:70px}
+.opt svg{flex:none;width:78px;height:66px}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--nobg);border-color:var(--no);opacity:.85}
+.opt.show{border-color:var(--ok);border-style:dashed}
+.stage{position:relative;background:radial-gradient(circle at 50% 42%,light-dark(#FFFFFF,#1A3354) 0,var(--stage) 70%);border-radius:22px;border:1px solid var(--line);height:clamp(280px,46vh,400px);touch-action:none;overflow:hidden;cursor:pointer}
+.stage canvas{display:block;width:100%;height:100%}
+.stage .hand{position:absolute;inset-inline:0;bottom:10px;text-align:center;color:var(--soft);font-size:15px;font-weight:700;pointer-events:none}
+.stage .err{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;color:var(--soft)}
+.fb{margin-top:14px;border-radius:18px;padding:12px 16px;font-size:19px;display:flex;gap:12px;align-items:center}
+.fb img{flex:none;width:40px;height:auto}
+.fb strong{display:block;font-size:20px}
+.fb.ok{background:var(--okbg);color:light-dark(#1B5E20,#A5D6A7)}
+.fb.no{background:var(--hint);color:var(--hintink)}
+.fb.show{background:light-dark(#E3F2FD,#132E4E);color:light-dark(#0D47A1,#BBDEFB)}
+.fb.miss{background:var(--opt);color:var(--soft);font-size:17px}
+.nav{display:flex;margin-top:14px}
+.nxt{background:var(--blue);color:#fff;font-size:19px}
+/* result */
+.res{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(16px,4vw,34px);align-items:center}
+.medal{width:100%;max-width:220px;height:auto;margin:auto;display:block}
+.big{font-size:clamp(40px,8vw,58px);color:var(--deep)}
+.res h2{font-size:clamp(24px,4.4vw,32px);margin:6px 0 8px}
+.res p{margin:0 0 6px;font-size:18px}
+h3.sec{font-size:22px;margin:26px 0 10px;color:var(--deep)}
+.sk{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.sk li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;background:var(--opt);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.sk i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800}
+.sk b{display:block;font-size:18px}
+.sk small{display:block;color:var(--soft);font-size:15px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.acad{background:var(--orange);color:#fff;text-decoration:none;display:inline-flex;align-items:center;border-radius:16px;min-height:48px;padding:10px 22px;font-weight:800}
+.ghost{background:transparent;color:var(--deep);border:2px solid var(--line)}
+.back{border-radius:18px;padding:14px 18px;margin-top:18px;background:light-dark(#E3F2FD,#132E4E);font-size:18px}
+#copied{color:var(--soft);font-size:15px;margin-top:8px}
+#copied:empty{display:none}
+@media(max-width:700px){.hero .in{grid-template-columns:minmax(0,1fr)}.stand{order:-1;padding-bottom:16px}.stand img{width:min(104px,28vw)}.stand::after{width:150px;height:28px}.hero .sub{margin:6px 0 12px}.bar b{font-size:13px}.how{grid-template-columns:minmax(0,1fr)}.res{grid-template-columns:minmax(0,1fr)}.medal{max-width:170px}}
+@media(max-width:520px){.opt{flex-direction:column;justify-content:center;text-align:center;gap:4px;font-size:19px;padding:10px 8px}.opt svg{width:64px;height:54px}.pic svg{width:min(190px,58%)}.stem{margin-top:10px}}
+</style>
+</head>
+<body>
+<div class="bar"><b>تقييم المسار الأول · مقارنة الأشكال الهندسية</b><button id="mute" class="mute" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path id="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span id="mutet">الصوت يعمل</span></button></div>
+
+<section id="start">
+  <div class="hero"><div class="in">
+    <div>
+      <h1>اختبار شارة الأكاديمية</h1>
+      <p class="sub">خمسة أسئلة مع نِكس · المسار الأول</p>
+      <div class="bubble">أنا <strong>نِكس</strong>! جمعتَ أربع شارات في الأكاديمية. أجب عن خمسة أسئلة لتحصل على الشارة الخامسة: <strong>شارة خبير المجسمات</strong>.</div>
+      <ul class="wins" id="wins"></ul>
+      <div class="row">
+        <button id="go" class="go" type="button">ابدأ الاختبار</button>
+        <button id="hello" class="say" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><span>استمع إلى نِكس</span></button>
+      </div>
+    </div>
+    <div class="stand"><img src="nix.png" alt="المساعد الآلي نِكس" width="226" height="440"></div>
+  </div></div>
+  <ol class="how">
+    <li><b>استمع</b>نِكس يقرأ كل سؤال. اضغط «استمع» لتسمعه مرة أخرى.</li>
+    <li><b>أجب أو المس</b>اختر الصورة الصحيحة، أو المس الجزء المطلوب على المجسم. يمكنك تدويره بإصبعك.</li>
+    <li><b>احصل على الشارة</b>إذا أخطأتَ أعطاك نِكس تلميحًا. أجب عن 4 أسئلة من 5 من أول محاولة لتتقن المسار.</li>
+  </ol>
+  <p class="note">لا يطلب الاختبار اسمك، ولا يحفظ أي بيانات. صورة نِكس مأخوذة من نموذج «Futuristic flying animated robot – Low poly» للمصمم mshayan02 على Sketchfab، بترخيص CC BY 4.0. الصوت: ElevenLabs.</p>
+</section>
+
+<main id="quiz" hidden>
+  <div class="card">
+    <div class="top"><ol class="dots" id="dots" aria-label="تقدّم الأسئلة"></ol><span class="skill" id="skill"></span></div>
+    <h2 class="stem" id="stem"></h2>
+    <p class="tip" id="tip"></p>
+    <button id="listen" class="listen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><span id="listent">استمع</span></button>
+    <div id="mcq" hidden><div class="pic" id="pic"></div><div class="opts" id="opts"></div></div>
+    <div id="stage" class="stage" hidden aria-label="مجسم ثلاثي الأبعاد: اسحب لتدويره، والمس للإجابة"><span class="hand">اسحب لتدوير المجسم · المس للإجابة</span></div>
+    <div id="fb" aria-live="polite"></div>
+    <div class="nav"><button id="next" class="nxt" type="button" hidden>التالي</button></div>
+  </div>
+</main>
+
+<main id="result" hidden>
+  <div class="card">
+    <div class="res">
+      <div id="medal"></div>
+      <div>
+        <div class="big" id="pts"></div>
+        <h2 id="rh"></h2>
+        <p id="rp"></p>
+      </div>
+    </div>
+    <div class="back" id="back"></div>
+    <h3 class="sec">مهاراتي في المسار الأول</h3>
+    <ul class="sk" id="skills"></ul>
+    <div class="acts">
+      <a id="acad" class="acad" href="https://mywebar.com/p/Project_0_k5ubgavb569772">ارجع إلى أكاديمية نِكس</a>
+      <button id="again" class="ghost" type="button">أعد الاختبار</button>
+      <button id="copy" class="ghost" type="button">انسخ النتيجة للمعلم</button>
+    </div>
+    <p id="copied"></p>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- drawings ---------- */
+const DL = '<line x1="X1" y1="Y1" x2="X2" y2="Y2" stroke="#263238" stroke-opacity=".4" stroke-width="2" stroke-dasharray="7 6"/>';
+const dash = (a,b,c,d) => DL.replace('X1',a).replace('Y1',b).replace('X2',c).replace('Y2',d);
+const pg = (p,f,w=3) => '<polygon points="'+p+'" fill="'+f+'" stroke="#263238" stroke-width="'+w+'" stroke-linejoin="round"/>';
+const svg = (lab,body,vb='0 0 240 200') => '<svg viewBox="'+vb+'" role="img" aria-label="'+lab+'">'+body+'</svg>';
+const cube = (f,t,s,lab='مكعب') => svg(lab, pg('62,82 142,82 142,162 62,162',f)+pg('62,82 142,82 182,50 102,50',t)+pg('142,82 182,50 182,130 142,162',s)+dash(102,50,102,130)+dash(102,130,62,162)+dash(102,130,182,130));
+const cuboid = (f,t,s,lab='متوازي مستطيلات') => svg(lab, pg('34,98 164,98 164,166 34,166',f)+pg('34,98 164,98 208,66 78,66',t)+pg('164,98 208,66 208,134 164,166',s)+dash(78,66,78,134)+dash(78,134,34,166)+dash(78,134,208,134));
+const cyl = (c,d,t,lab='أسطوانة',band='') => svg(lab, '<rect x="70" y="52" width="100" height="108" fill="'+c+'"/><ellipse cx="120" cy="160" rx="50" ry="15" fill="'+c+'"/><rect x="142.5" y="52" width="27.5" height="118.5" fill="'+d+'"/>'+band+'<rect x="92.5" y="52" width="14" height="108" fill="#fff" fill-opacity=".3"/><path d="M70 160 A50 15 0 0 1 170 160" fill="none" stroke="#263238" stroke-opacity=".4" stroke-width="2" stroke-dasharray="7 6"/><path d="M70 52 V160 A50 15 0 0 0 170 160 V52" fill="none" stroke="#263238" stroke-width="3"/><ellipse cx="120" cy="52" rx="50" ry="15" fill="'+t+'" stroke="#263238" stroke-width="3"/>');
+const sphere = (lab='كرة') => svg(lab, '<circle cx="120" cy="106" r="64" fill="#E53935"/><path d="M120 42 A64 64 0 0 1 120 170 A48 64 0 0 0 120 42Z" fill="#C62828"/><ellipse cx="96" cy="80" rx="18" ry="12" fill="#EF9A9A" transform="rotate(-30 96 80)"/><path d="M56 106 A64 18 0 0 1 184 106" fill="none" stroke="#263238" stroke-opacity=".35" stroke-width="2" stroke-dasharray="7 6"/><circle cx="120" cy="106" r="64" fill="none" stroke="#263238" stroke-width="3"/>');
+const can = cyl('#FB8C00','#E65100','#CFD8DC','علبة عصير','<rect x="70" y="84" width="100" height="46" fill="#FFF8E1"/><circle cx="96" cy="107" r="12" fill="#FB8C00"/><path d="M96 95c3-5 8-6 11-5-2 4-6 6-11 5z" fill="#43A047"/><text x="140" y="116" text-anchor="middle" font-family="Tajawal,Tahoma,sans-serif" font-weight="800" font-size="22" fill="#BF360C">عصير</text>')
+  .replace('</svg>','<rect x="128" y="18" width="8" height="40" rx="3" fill="#E53935" transform="rotate(12 132 38)"/></svg>');
+const flat = (lab,body) => svg(lab, body, '0 0 100 84');
+const SH = {
+  sq: flat('مربع','<rect x="24" y="14" width="56" height="56" rx="2" fill="#FFB300" stroke="#263238" stroke-width="3"/>'),
+  re: flat('مستطيل','<rect x="8" y="22" width="84" height="44" rx="2" fill="#29B6F6" stroke="#263238" stroke-width="3"/>'),
+  ci: flat('دائرة','<circle cx="50" cy="42" r="30" fill="#E53935" stroke="#263238" stroke-width="3"/>'),
+  tr: flat('مثلث','<polygon points="50,12 86,72 14,72" fill="#66BB6A" stroke="#263238" stroke-width="3" stroke-linejoin="round"/>')
+};
+const SOL = {
+  cube: cube('#FFA726','#FFCC80','#EF6C00'),
+  cuboid: cuboid('#8E24AA','#BA68C8','#6A1B9A'),
+  cyl: cyl('#1E88E5','#1565C0','#90CAF9'),
+  sph: sphere()
+};
+
+/* ---------- data ---------- */
+const ACAD = 'https://mywebar.com/p/Project_0_k5ubgavb569772';
+const Q = [
+  {t:'mcq', u:'تسمية المجسمات وربطها بالأشياء', s:'علبة العصير هذه على شكل أيّ مجسم؟', img:can,
+   o:[['مكعب',SOL.cube],['كرة',SOL.sph],['أسطوانة',SOL.cyl],['متوازي مستطيلات',SOL.cuboid]], a:2,
+   ok:'أحسنت! علبة العصير أسطوانة: لها وجهان دائريان وسطح منحنٍ.',
+   h:'انظر إلى أعلى العلبة وأسفلها: هل هما دائرتان؟ وجانبها منحنٍ يتدحرج. حاول مرة أخرى.',
+   r:'علبة العصير أسطوانة، مثل علبة العصير التي حوّلها جهاز المسح في الأكاديمية.',
+   back:'شاهد جهاز المسح في الأكاديمية وهو يحوّل الأشياء اليومية إلى مجسمات.'},
+  {t:'mcq', u:'شكل الوجه', s:'ما شكل الوجه الملوّن في متوازي المستطيلات؟', img:cuboid('#29B6F6','#E6ECEF','#AEBBC2','متوازي مستطيلات وجهه الأمامي ملوّن'),
+   o:[['مربع',SH.sq],['مستطيل',SH.re],['دائرة',SH.ci],['مثلث',SH.tr]], a:1,
+   ok:'صحيح! هذا الوجه مستطيل: له ضلعان طويلان وضلعان قصيران.',
+   h:'عدّ أضلاع الوجه الملوّن: أربعة أضلاع، لكن هل هي متساوية في الطول؟ حاول مرة أخرى.',
+   r:'الوجه الملوّن مستطيل، لأن ضلعين فيه أطول من الضلعين الآخرين.',
+   back:'شاهد شبكة متوازي المستطيلات وهي تنفرد في الأكاديمية، وانظر إلى شكل كل وجه.'},
+  {t:'tap', solid:'cube', want:'f', u:'الوجه', s:'المس وجهًا من أوجه المكعب.',
+   ok:'ممتاز! الوجه سطح مستوٍ، وللمكعب ستة أوجه.',
+   h:'الوجه سطح مستوٍ كامل نلمسه بكفّ اليد، وليس خطًّا ولا نقطة. حاول مرة أخرى.',
+   r:'انظر إلى الجزء المضيء: هذا وجه، وهو سطح مستوٍ مربع الشكل.',
+   back:'عدّ أوجه المكعب مع نِكس في الأكاديمية وهي تضيء واحدًا بعد الآخر.'},
+  {t:'tap', solid:'cuboid', want:'e', u:'الحرف', s:'المس حرفًا من أحرف متوازي المستطيلات.',
+   ok:'أحسنت! الحرف خطّ يلتقي عنده وجهان، ولمتوازي المستطيلات اثنا عشر حرفًا.',
+   h:'الحرف خطّ يلتقي عنده وجهان. ابحث عن الخط بين وجهين متجاورين. حاول مرة أخرى.',
+   r:'انظر إلى الخط المضيء: هذا حرف، يلتقي عنده وجهان.',
+   back:'عدّ الأحرف مع نِكس في الأكاديمية، وانتبه إلى الخط بين كل وجهين.'},
+  {t:'tap', solid:'cube', want:'v', u:'الرأس', s:'المس رأسًا من رؤوس المكعب.',
+   ok:'رائع! الرأس نقطة تلتقي عندها الأحرف، وللمكعب ثمانية رؤوس.',
+   h:'الرأس نقطة صغيرة في الزاوية تلتقي عندها ثلاثة أحرف. حاول مرة أخرى.',
+   r:'انظر إلى النقطة المضيئة: هذا رأس، تلتقي عنده ثلاثة أحرف.',
+   back:'عدّ الرؤوس مع نِكس في الأكاديمية، وانتبه إلى النقطة التي تلتقي عندها الأحرف.'}
+];
+const PART = {f:'وجهًا', e:'حرفًا', v:'رأسًا'};
+const PARTX = {f:'لمستَ وجهًا، وهو سطح مستوٍ.', e:'لمستَ حرفًا، وهو خطّ.', v:'لمستَ رأسًا، وهو نقطة.'};
+const TIP = {mcq:'اختر الإجابة الصحيحة.', tap:'اسحب المجسم لتدويره، ثم المس '};
+const NIX = '<img src="nix.png" alt="" width="226" height="440">';
+
+/* ---------- state ---------- */
+let S = {v:'start', i:0, res:[], att:0, done:false, mute:false};
+try { S.mute = localStorage.getItem('nixMute') === '1'; } catch(e) {}
+
+function show(v){ for (const k of ['start','quiz','result']) $(k).hidden = k !== v; S.v = v; window.scrollTo({top:0}); }
+
+/* ---------- audio ---------- */
+let au = null, auKey = '';
+function stopAudio(){ if (au) { au.onended = au.onerror = null; au.pause(); au = null; } auKey = ''; $('listen').classList.remove('on'); $('hello').classList.remove('on'); $('listent').textContent = 'استمع'; }
+function play(k, btn){
+  stopAudio();
+  if (S.mute && !btn) return;
+  try {
+    au = new Audio('audio/' + k + '.mp3'); auKey = k;
+    au.onended = stopAudio; au.onerror = stopAudio;
+    if (btn) { btn.classList.add('on'); if (btn === $('listen')) $('listent').textContent = 'إيقاف'; }
+    const pr = au.play(); if (pr && pr.catch) pr.catch(stopAudio);
+  } catch(e) { stopAudio(); }
+}
+function toggle(k, btn){ if (au && auKey === k) stopAudio(); else play(k, btn); }
+function setMute(){
+  $('mute').setAttribute('aria-pressed', S.mute); $('mutet').textContent = S.mute ? 'الصوت متوقف' : 'الصوت يعمل';
+  $('wave').style.display = S.mute ? 'none' : '';
+  try { localStorage.setItem('nixMute', S.mute ? '1' : '0'); } catch(e) {}
+}
+
+/* ---------- 3D stage ---------- */
+const G3 = {};
+function initGL(){
+  if (G3.ok !== undefined) return G3.ok;
+  try {
+    if (!window.THREE) throw 0;
+    const R = new THREE.WebGLRenderer({antialias:true, alpha:true});
+    R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    $('stage').prepend(R.domElement);
+    const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(32, 1, .1, 50);
+    cam.position.set(0, 0, 5.2);
+    sc.add(new THREE.HemisphereLight(0xffffff, 0x9DB4CF, .85));
+    const dl = new THREE.DirectionalLight(0xffffff, .75); dl.position.set(-2.5, 3, 4); sc.add(dl);
+    const piv = new THREE.Group(); sc.add(piv);
+    HID = new THREE.MeshBasicMaterial({visible:false});
+    Object.assign(G3, {R, sc, cam, piv, rc:new THREE.Raycaster(), ok:true, yaw:-.62, pitch:.42, spin:true});
+    const stageRO = new ResizeObserver(fit); stageRO.observe($('stage'));
+    fit(); bindStage(); loop();
+  } catch(e) {
+    G3.ok = false;
+    $('stage').innerHTML = '<div class="err">تعذّر عرض المجسم ثلاثي الأبعاد على هذا الجهاز. افتح الاختبار في متصفح حديث مثل Chrome أو Safari.</div>';
+  }
+  return G3.ok;
+}
+function fit(){
+  const el = $('stage'), w = el.clientWidth, h = el.clientHeight; if (!w || !h) return;
+  G3.R.setSize(w, h, false); G3.cam.aspect = w / h;
+  G3.cam.position.z = w / h < .9 ? 6.6 : 5.2; G3.cam.updateProjectionMatrix();
+}
+const MAT = (c, o={}) => new THREE.MeshStandardMaterial(Object.assign({color:c, roughness:.55, metalness:.05}, o));
+let HID = null;
+const COLS = {cube:0xF57C00, cuboid:0x8E24AA};
+function buildSolid(kind){
+  const P = G3.piv; while (P.children.length) P.remove(P.children[0]);
+  const [X, Y, Z] = kind === 'cube' ? [1.5, 1.5, 1.5] : [2.2, 1.1, 1.3], hx = X/2, hy = Y/2, hz = Z/2;
+  const parts = [], base = COLS[kind];
+  const faces = [[[1,0,0],Z,Y],[[-1,0,0],Z,Y],[[0,1,0],X,Z],[[0,-1,0],X,Z],[[0,0,1],X,Y],[[0,0,-1],X,Y]];
+  faces.forEach(([n,a,b]) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(a, b), MAT(base));
+    const N = new THREE.Vector3(...n); m.position.set(n[0]*hx, n[1]*hy, n[2]*hz);
+    m.lookAt(m.position.clone().add(N)); m.userData = {k:'f', n:N, base}; P.add(m); parts.push(m);
+  });
+  const V = []; for (const sx of [-1,1]) for (const sy of [-1,1]) for (const sz of [-1,1]) V.push(new THREE.Vector3(sx*hx, sy*hy, sz*hz));
+  const ink = 0x263238;
+  V.forEach(p => {
+    const v = new THREE.Mesh(new THREE.SphereGeometry(.07, 20, 14), MAT(ink, {roughness:.4}));
+    v.position.copy(p); v.userData = {k:'v', base:ink, c:p.clone()}; P.add(v);
+    const hit = new THREE.Mesh(new THREE.SphereGeometry(.2, 10, 8), HID); hit.position.copy(p); hit.userData = {k:'v', vis:v}; P.add(hit); parts.push(hit);
+  });
+  for (let i = 0; i < 8; i++) for (let j = i+1; j < 8; j++) {
+    const a = V[i], b = V[j], d = a.clone().sub(b);
+    if ([d.x, d.y, d.z].filter(x => Math.abs(x) > 1e-6).length !== 1) continue;
+    const L = d.length(), mid = a.clone().add(b).multiplyScalar(.5);
+    const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0), d.clone().normalize());
+    const e = new THREE.Mesh(new THREE.CylinderGeometry(.035, .035, L, 12), MAT(ink, {roughness:.4}));
+    e.position.copy(mid); e.quaternion.copy(q); e.userData = {k:'e', base:ink, c:mid}; P.add(e);
+    const hit = new THREE.Mesh(new THREE.CylinderGeometry(.13, .13, L - .16, 8), HID);
+    hit.position.copy(mid); hit.quaternion.copy(q); hit.userData = {k:'e', vis:e}; P.add(hit); parts.push(hit);
+  }
+  Object.assign(G3, {parts, kind, glow:null, flash:null});
+  G3.spin = !matchMedia('(prefers-reduced-motion: reduce)').matches; G3.yaw = -.62; G3.pitch = .42;
+}
+function vis(o){ return o.userData.vis || o; }
+function paint(o, c, em){ o.material.color.setHex(c); o.material.emissive.setHex(em || 0); }
+function grow(o, s){ if (o.userData.k === 'e') o.scale.set(s, 1, s); else if (o.userData.k === 'v') o.scale.setScalar(s); }
+function reset(o){ paint(o, o.userData.base); o.scale.setScalar(1); }
+function bindStage(){
+  const el = $('stage'); let down = null, moved = false;
+  el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') G3.spin = false; });
+  el.addEventListener('pointerdown', e => { G3.spin = false; down = {x:e.clientX, y:e.clientY, yaw:G3.yaw, pitch:G3.pitch}; moved = false; el.setPointerCapture(e.pointerId); });
+  el.addEventListener('pointermove', e => {
+    if (!down) return; const dx = e.clientX - down.x, dy = e.clientY - down.y;
+    if (!moved && Math.hypot(dx, dy) > 7) { moved = true; G3.spin = false; }
+    if (moved) { G3.yaw = down.yaw + dx * .011; G3.pitch = Math.max(-1.2, Math.min(1.2, down.pitch + dy * .011)); }
+  });
+  el.addEventListener('pointerup', e => { if (down && !moved) tap(e); down = null; });
+  el.addEventListener('pointercancel', () => { down = null; });
+}
+function pick(e){
+  const r = $('stage').getBoundingClientRect();
+  const m = new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  G3.piv.rotation.set(G3.pitch, G3.yaw, 0, 'XYZ'); G3.piv.updateMatrixWorld(true); G3.cam.updateMatrixWorld(true);
+  G3.rc.setFromCamera(m, G3.cam);
+  const hits = G3.rc.intersectObjects(G3.parts, false); if (!hits.length) return null;
+  const faceHit = hits.find(h => h.object.userData.k === 'f'), lim = (faceHit ? faceHit.distance : hits[0].distance) + .12;
+  const near = hits.filter(h => h.distance <= lim);
+  return (near.find(h => h.object.userData.k === 'v') || near.find(h => h.object.userData.k === 'e') || faceHit || hits[0]).object;
+}
+function front(k){
+  G3.piv.updateMatrixWorld(true); G3.cam.updateMatrixWorld(true);
+  const cw = G3.cam.position.clone(); let best = null, bd = 1e9;
+  for (const o of G3.parts) {
+    if (o.userData.k !== k) continue; const v = vis(o);
+    const p = v.getWorldPosition(new THREE.Vector3()), d = p.distanceTo(cw);
+    if (k === 'f') { const n = o.userData.n.clone().transformDirection(G3.piv.matrixWorld); const s = -n.dot(p.clone().sub(cw).normalize()); if (-s < bd) { bd = -s; best = v; } }
+    else if (d < bd) { bd = d; best = v; }
+  }
+  return best;
+}
+function loop(){
+  requestAnimationFrame(loop);
+  if (!G3.parts || $('stage').hidden) return;
+  if (G3.spin) G3.yaw += .004;
+  G3.piv.rotation.set(G3.pitch, G3.yaw, 0, 'XYZ');
+  const t = performance.now() / 1000;
+  if (G3.glow) { const k = .5 + .5 * Math.sin(t * 5); G3.glow.material.emissive.setRGB(.55*k, .4*k, 0); grow(G3.glow, 1.25 + .3*k); }
+  G3.R.render(G3.sc, G3.cam);
+}
+
+/* ---------- quiz flow ---------- */
+function dots(){
+  $('dots').innerHTML = Q.map((q, i) => {
+    const r = S.res[i], c = i === S.i && S.v === 'quiz' && r === undefined ? 'now' : r === 1 ? 'd1' : r === .5 ? 'd2' : r === 0 ? 'd0' : '';
+    return '<li class="'+c+'" aria-label="السؤال '+(i+1)+'">'+(i+1)+'</li>';
+  }).join('');
+}
+function fb(kind, title, text){
+  $('fb').innerHTML = '<div class="fb '+kind+'">'+NIX+'<div><strong>'+esc(title)+'</strong>'+esc(text)+'</div></div>';
+}
+function renderQ(){
+  const q = Q[S.i]; S.att = 0; S.done = false;
+  dots(); $('skill').textContent = 'المهارة: ' + q.u;
+  $('stem').textContent = q.s;
+  $('tip').textContent = q.t === 'mcq' ? TIP.mcq : TIP.tap + PART[q.want] + '.';
+  $('fb').innerHTML = ''; $('next').hidden = true;
+  $('mcq').hidden = q.t !== 'mcq'; $('stage').hidden = q.t !== 'tap';
+  if (q.t === 'mcq') {
+    $('pic').innerHTML = q.img;
+    $('opts').innerHTML = q.o.map((o, j) => '<button class="opt" type="button" data-j="'+j+'">'+o[1]+'<span>'+esc(o[0])+'</span></button>').join('');
+  } else if (initGL()) { buildSolid(q.solid); fit(); }
+  play('q' + (S.i + 1));
+}
+function finish(score, kind){
+  S.res[S.i] = score; S.done = true; dots();
+  const q = Q[S.i], k = S.i + 1;
+  if (kind === 'ok') { fb('ok', 'إجابة صحيحة', q.ok); play('ok' + k); }
+  else { fb('show', 'انظر إلى الإجابة الصحيحة', q.r); play('r' + k); }
+  $('next').hidden = false; $('next').textContent = S.i === Q.length - 1 ? 'اعرض نتيجتي' : 'التالي';
+  $('next').focus({preventScroll:true}); seeFb();
+}
+function seeFb(){ const el = $('next').hidden ? $('fb') : $('next'); if (el.getBoundingClientRect().bottom > innerHeight) el.scrollIntoView({block:'end'}); }
+function wrong(prefix){
+  const q = Q[S.i];
+  if (S.att === 0) { S.att = 1; fb('no', 'حاول مرة أخرى', (prefix ? prefix + ' ' : '') + q.h); play('h' + (S.i + 1)); seeFb(); return false; }
+  return true;
+}
+function chooseMCQ(b){
+  if (S.done) return; const q = Q[S.i], j = +b.dataset.j;
+  if (j === q.a) { b.classList.add('right'); lockOpts(); finish(S.att ? .5 : 1, 'ok'); return; }
+  b.classList.add('wrong'); b.disabled = true;
+  if (wrong('')) { lockOpts(); document.querySelector('.opt[data-j="'+q.a+'"]').classList.add('show'); finish(0, 'show'); }
+}
+function lockOpts(){ document.querySelectorAll('.opt').forEach(b => b.disabled = true); }
+function tap(e){
+  if (S.done || !G3.parts) return;
+  const q = Q[S.i], o = pick(e);
+  if (!o) { $('fb').innerHTML = '<div class="fb miss">'+NIX+'<div>المس المجسم نفسه، لا المكان حوله.</div></div>'; return; }
+  const k = o.userData.k, v = vis(o);
+  if (G3.flash) { reset(G3.flash); G3.flash = null; }
+  if (k === q.want) {
+    paint(v, 0x2E7D32, 0x0B3D12); grow(v, 1.6);
+    G3.spin = false; finish(S.att ? .5 : 1, 'ok'); return;
+  }
+  paint(v, 0xE53935, 0x3A0000); grow(v, 1.5); G3.flash = v;
+  setTimeout(() => { if (G3.flash === v && !S.done) { reset(v); G3.flash = null; } }, 1100);
+  if (wrong(PARTX[k])) {
+    setTimeout(() => { if (G3.flash === v) { reset(v); G3.flash = null; } }, 900);
+    const g = front(q.want); if (g) { paint(g, 0xFFB300); G3.glow = g; }
+    G3.spin = false; finish(0, 'show');
+  }
+}
+function next(){ if (!S.done) return; stopAudio(); if (G3.glow) G3.glow = null; if (S.i < Q.length - 1) { S.i++; renderQ(); } else result(); }
+
+/* ---------- result ---------- */
+const MEDAL = '<svg class="medal" viewBox="0 0 220 250" role="img" aria-label="شارة خبير المجسمات"><path d="M70 6h30l20 60H90z" fill="#1565C0"/><path d="M150 6h-30l-20 60h30z" fill="#0D47A1"/><circle cx="110" cy="150" r="92" fill="#FFB300"/><circle cx="110" cy="150" r="92" fill="none" stroke="#E08600" stroke-width="8"/><circle cx="110" cy="150" r="72" fill="#FFF3C4"/><g transform="translate(36 70) scale(.62)"><polygon points="62,82 142,82 142,162 62,162" fill="#FFA726" stroke="#263238" stroke-width="4" stroke-linejoin="round"/><polygon points="62,82 142,82 182,50 102,50" fill="#FFCC80" stroke="#263238" stroke-width="4" stroke-linejoin="round"/><polygon points="142,82 182,50 182,130 142,162" fill="#EF6C00" stroke="#263238" stroke-width="4" stroke-linejoin="round"/></g><circle cx="68" cy="196" r="9" fill="#E08600"/><circle cx="96" cy="206" r="9" fill="#7B1FA2"/><circle cx="124" cy="206" r="9" fill="#1565C0"/><circle cx="152" cy="196" r="9" fill="#C62828"/></svg>';
+const TRY = '<svg class="medal" viewBox="0 0 220 250" role="img" aria-label="شارة لم تكتمل بعد"><circle cx="110" cy="150" r="92" fill="none" stroke="#90A4AE" stroke-width="8" stroke-dasharray="14 12"/><circle cx="110" cy="150" r="72" style="fill:var(--opt)"/><g transform="translate(36 70) scale(.62)" opacity=".55"><polygon points="62,82 142,82 142,162 62,162" fill="#B0BEC5" stroke="#455A64" stroke-width="4" stroke-linejoin="round"/><polygon points="62,82 142,82 182,50 102,50" fill="#CFD8DC" stroke="#455A64" stroke-width="4" stroke-linejoin="round"/><polygon points="142,82 182,50 182,130 142,162" fill="#90A4AE" stroke="#455A64" stroke-width="4" stroke-linejoin="round"/></g></svg>';
+function result(){
+  stopAudio(); dots();
+  const first = S.res.filter(r => r === 1).length, pass = first >= 4;
+  $('medal').innerHTML = pass ? MEDAL : TRY;
+  $('pts').textContent = first + ' من 5';
+  $('rh').textContent = pass ? 'مبروك! حصلتَ على شارة خبير المجسمات' : 'أحسنتَ المحاولة! الشارة تنتظرك';
+  $('rp').textContent = 'أجبتَ إجابة صحيحة من أول محاولة عن ' + first + ' من 5 أسئلة. معيار الإتقان: 4 من 5.';
+  $('back').innerHTML = pass ? 'أتقنتَ المسار الأول. <b>ارجع إلى الكتاب واضغط «واجهة الهدف التعليمي»</b>.'
+                            : 'راجع في أكاديمية نِكس المهارات المكتوبة تحت، ثم <b>أعد الاختبار</b>.';
+  $('acad').hidden = pass;
+  $('skills').innerHTML = Q.map((q, i) => {
+    const r = S.res[i], c = r === 1 ? 'var(--ok)' : r === .5 ? 'var(--orange)' : 'var(--no)';
+    const m = r === 1 ? 'صحيحة من أول محاولة' : r === .5 ? 'صحيحة بعد التلميح · ' + q.back : 'تحتاج إلى مراجعة · ' + q.back;
+    return '<li><i style="background:'+c+'">'+(r === 1 ? '✓' : r === .5 ? '!' : '✗')+'</i><div><b>'+esc(q.u)+'</b><small>'+esc(m)+'</small></div></li>';
+  }).join('');
+  $('copied').textContent = '';
+  S.pass = pass; S.first = first;
+  show('result'); play(pass ? 'pass' : 'fail');
+}
+
+/* ---------- boot ---------- */
+function start(saved){
+  if (saved && saved.v) { S.v = saved.v; S.i = saved.i | 0; S.res = Array.isArray(saved.res) ? saved.res : []; }
+  $('wins').innerHTML = [['المكعب',SOL.cube],['متوازي المستطيلات',SOL.cuboid],['الأسطوانة',SOL.cyl],['الكرة',SOL.sph]].map(w => '<li>'+w[1]+esc(w[0])+'</li>').join('')
+    + '<li class="next">'+cube('#FFB300','#FFE082','#E08600','شارة خبير المجسمات')+'خبير المجسمات</li>';
+  setMute();
+  $('mute').addEventListener('click', () => { S.mute = !S.mute; setMute(); if (S.mute) stopAudio(); });
+  $('hello').addEventListener('click', () => toggle('intro', $('hello')));
+  $('go').addEventListener('click', () => { stopAudio(); S.i = 0; S.res = []; show('quiz'); renderQ(); });
+  $('listen').addEventListener('click', () => toggle('q' + (S.i + 1), $('listen')));
+  $('opts').addEventListener('click', e => { const b = e.target.closest('.opt'); if (b && !b.disabled) chooseMCQ(b); });
+  $('next').addEventListener('click', next);
+  $('again').addEventListener('click', () => { stopAudio(); S.i = 0; S.res = []; show('quiz'); renderQ(); });
+  $('copy').addEventListener('click', async () => {
+    const t = 'تقييم المسار الأول (أكاديمية نِكس): ' + S.first + ' من 5 – ' + (S.pass ? 'أتقن المسار' : 'يحتاج إلى مراجعة');
+    try { await navigator.clipboard.writeText(t); $('copied').textContent = 'تم النسخ: ' + t; }
+    catch(e) { $('copied').textContent = t; }
+  });
+  window.claude?.hot?.snapshot?.(() => ({v:S.v, i:S.i, res:S.res}));
+  if (S.v === 'quiz') { S.res = S.res.slice(0, S.i); show('quiz'); renderQ(); }
+  else if (S.v === 'result' && S.res.length === Q.length) result();
+  else show('start');
+  window.__S = S; window.__G3 = G3; window.__Q = Q;
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
