@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مقارنة الأشكال الهندسية – درس رقمي تفاعلي</title>
+<link rel="icon" href="path1-test/nix.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--pr:#1565C0;--sc:#E65100;--bg:#F4F7FB;--ink:#1F2A37;--mut:#5B6675}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,system-ui,sans-serif;line-height:1.7}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header{background:#fff;border-top:6px solid var(--pr);box-shadow:0 2px 10px rgba(20,40,80,.06)}
+.hero{display:flex;align-items:center;gap:22px;padding:28px 0 24px;flex-wrap:wrap}
+.hero img{width:96px;height:96px;object-fit:contain}
+h1{font-family:'IBM Plex Sans Arabic',Tajawal,sans-serif;font-size:clamp(26px,4.4vw,38px);margin:0;color:var(--pr)}
+.sub{margin:4px 0 0;color:var(--mut);font-size:17px}
+.solids{display:flex;gap:10px;margin-top:10px}
+.solids span{font-size:14px;font-weight:700;background:#FFF3E0;color:var(--sc);padding:4px 12px;border-radius:999px}
+h2{font-family:'IBM Plex Sans Arabic',Tajawal,sans-serif;font-size:22px;margin:30px 0 12px;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:#fff;border-radius:16px;box-shadow:0 4px 18px rgba(20,40,80,.07);border-top:5px solid var(--c,var(--pr));padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.card h3{margin:0;font-family:'IBM Plex Sans Arabic',Tajawal,sans-serif;font-size:19px;color:var(--c,var(--pr))}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.tag{align-self:flex-start;font-size:13px;font-weight:700;background:#EEF2F6;color:var(--mut);padding:2px 10px;border-radius:999px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:15px;padding:9px 16px;border-radius:11px;background:var(--c,var(--pr));color:#fff}
+.btn.alt{background:#fff;color:var(--c,var(--pr));border:2px solid var(--c,var(--pr))}
+.btn:focus-visible{outline:3px solid #90CAF9;outline-offset:2px}
+.wide{grid-column:1/-1}
+.p1{--c:#2E7D32}.p2{--c:#1565C0}.p3{--c:#6A1B9A}.goal{--c:#E65100}.dx{--c:#00838F}.pl{--c:#37474F}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:30px 0 36px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hero">
+    <img src="path1-test/nix.png" alt="المساعد الآلي نِكس">
+    <div>
+      <h1>مقارنة الأشكال الهندسية</h1>
+      <p class="sub">درس رقمي تفاعلي وفق نظام التدريس الذكي (ITS) · رياضيات الصف الثاني الابتدائي</p>
+      <div class="solids"><span>المكعب</span><span>متوازي المستطيلات</span><span>الأسطوانة</span><span>الكرة</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h2>ابدأ من هنا</h2>
+  <div class="grid">
+    <article class="card dx wide">
+      <span class="tag">20 سؤالًا · 100 درجة</span>
+      <h3>الاختبار التشخيصي</h3>
+      <p>يقيس المعارف والمهارات السابقة، ويوجّه التلميذ إلى مساره: أقل من 25 المسار الأول، ومن 25 إلى 75 المسار الثاني، وأكثر من 75 المسار الثالث.</p>
+      <div class="btns"><a class="btn" href="diagnostic/">ابدأ الاختبار</a></div>
+    </article>
+  </div>
+
+  <h2>مسارات التعلم</h2>
+  <div class="grid">
+    <article class="card p1">
+      <span class="tag">المسار الأول · محطة التأسيس</span>
+      <h3>أكاديمية نِكس</h3>
+      <p>نشاط بالواقع المعزز عبر الويب يفكك فيه التلميذ المجسمات إلى أوجه وأحرف ورؤوس.</p>
+      <div class="btns"><a class="btn" href="https://mywebar.com/p/Project_0_k5ubgavb569772" target="_blank" rel="noopener">النشاط (WebAR)</a><a class="btn alt" href="path1-test/">تقييم المسار</a></div>
+    </article>
+    <article class="card p2">
+      <span class="tag">المسار الثاني · محطة التدريب</span>
+      <h3>مصنع نِكس للتدريب</h3>
+      <p>لعبة ويب ثلاثية الأبعاد يلعبها تلميذان معًا: سطح منحنٍ، وعدّ، وتصنيف، ومقارنة.</p>
+      <div class="btns"><a class="btn" href="path2/">النشاط</a><a class="btn alt" href="path2-test/">تقييم المسار</a></div>
+    </article>
+    <article class="card p3">
+      <span class="tag">المسار الثالث · محطة الإثراء</span>
+      <h3>الهروب من هرم نِكس</h3>
+      <p>غرفة هروب افتراضية بزاوية 360 درجة داخل هرم، مع الهرم والمخروط والتصنيف وفق خاصيتين.</p>
+      <div class="btns"><a class="btn" href="path3/">النشاط</a><a class="btn alt" href="path3-test/">تقييم المسار</a></div>
+    </article>
+  </div>
+
+  <h2>الهدف التعليمي</h2>
+  <div class="grid">
+    <article class="card goal">
+      <span class="tag">نشاط جماعي · 15 دقيقة</span>
+      <h3>انهيار الأكوان الهندسية</h3>
+      <p>نشاط بالواقع المعزز عبر الويب تقارن فيه المجموعة بين مجسمين لتنقذ الأكوان.</p>
+      <div class="btns"><a class="btn" href="https://mywebar.com/p/Project_0_k5ubgavb56" target="_blank" rel="noopener">النشاط (WebAR)</a><a class="btn alt" href="goal-test/">تقييم الهدف</a></div>
+    </article>
+    <article class="card pl">
+      <span class="tag">نموذج كلية البحرين للمعلمين</span>
+      <h3>خطة الدرس</h3>
+      <p>الخطة كاملة: المهارات السابقة، والهدف، والمسارات، والتقنيات، والتقويم، وTPACK، والمراجع.</p>
+      <div class="btns"><a class="btn" href="plan/">عرض الخطة</a></div>
+    </article>
+  </div>
+</main>
+<footer>درس رقمي تفاعلي · مقارنة الأشكال الهندسية · الصف الثاني الابتدائي</footer>
+</body>
+</html>
